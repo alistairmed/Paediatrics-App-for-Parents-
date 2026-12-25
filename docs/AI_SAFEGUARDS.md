@@ -58,10 +58,15 @@ There are no payments yet. A token looks like `pp1.<payload>.<signature>`:
 - `exp` is checked on every request; `cap` is premium requests per calendar
   month (UTC), counted per `jti`
 
-**Usage store.** `api/_lib/usageStore.ts` defines
-`UsageStore.increment(key, ttlSeconds)` with an in-memory default. To use
-Vercel KV (or Upstash Redis), implement it with `INCR key` followed by
-`EXPIRE key ttl` and call `setUsageStore()` once at module load.
+**Usage store.** `api/_lib/usageStore.ts` counts each code's requests. It
+uses a shared Redis store when `KV_REST_API_URL` and `KV_REST_API_TOKEN` (or
+`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`) are set, and an
+in-memory count otherwise. To set it up: Vercel project → **Storage** (or
+**Integrations**) → add **Upstash Redis** (free plan is enough), connect it to
+the project for Production, then redeploy; the variables are added for you.
+It sends `INCR` then `EXPIRE … NX` in one REST call, with no SDK. If the store
+can't be reached, premium requests get `503` rather than going through
+uncounted.
 
 **Test tokens (development only).**
 
@@ -108,8 +113,8 @@ production policy and fails on any violation.
    - `ENABLE_AI=true`: lets `/api/ai` answer
    - `VITE_ENABLE_AI=true`: shows AI features in the app (needs a rebuild)
 3. For premium, also set `ANTHROPIC_API_KEY`, `ENTITLEMENT_SECRET`,
-   `PREMIUM_ENABLED=true` and `VITE_PREMIUM_ENABLED=true`, and plug in a
-   shared usage store.
+   `PREMIUM_ENABLED=true` and `VITE_PREMIUM_ENABLED=true`, and connect
+   Upstash Redis for the shared usage store (see above).
 4. Redeploy.
 5. Have the privacy policy and consent wording reviewed: Google and Anthropic
    may process data outside Australia (APP 8), and health information is
