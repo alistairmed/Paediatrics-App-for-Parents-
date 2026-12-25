@@ -15,6 +15,7 @@ import { isLockEnabled, isUnlocked, lockNow } from './utils/vault';
 
 const AUTO_LOCK_AFTER_MS = 5 * 60 * 1000;
 import { ViewType } from './types';
+import { Icon } from './components/Icon';
 import { AI_ENABLED, PROMPT_TOOL_ENABLED } from './config/features';
 
 // Each screen is loaded on demand so the first page doesn't download the whole app.
@@ -56,7 +57,7 @@ const DisclaimerModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-100 bg-ink-900/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="disclaimer-title" className="bg-white rounded-[3rem] max-w-lg w-full p-10 shadow-2xl space-y-8 animate-in zoom-in-95">
-         <div className="w-20 h-20 bg-terracotta-50 text-terracotta-700 rounded-4xl flex items-center justify-center text-4xl shadow-inner mx-auto" aria-hidden="true">⚠️</div>
+         <div className="w-20 h-20 bg-terracotta-50 text-terracotta-700 rounded-4xl flex items-center justify-center shadow-inner mx-auto" aria-hidden="true"><Icon name="shield" className="w-10 h-10" /></div>
          <div className="text-center space-y-4">
             <h2 id="disclaimer-title" className="text-3xl font-black text-ink-800 tracking-tight leading-none">Purpose & Safety Notice</h2>
             <div className="text-ink-700 font-medium space-y-4 leading-relaxed text-base">
@@ -90,7 +91,7 @@ const DashboardView: React.FC = () => {
       {nextAppointment && (
         <div className="bg-terracotta-600 p-8 rounded-[3rem] text-white flex items-center justify-between shadow-2xl animate-in slide-in-from-top-4">
           <div className="flex items-center gap-6">
-            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl">🗓️</div>
+            <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center"><Icon name="calendar" className="w-8 h-8" /></div>
             <div>
                <p className="text-xs font-black uppercase tracking-widest opacity-70">Next Appointment</p>
                <p className="text-2xl font-black">{nextAppointment.specialty} with {nextAppointment.provider}</p>
