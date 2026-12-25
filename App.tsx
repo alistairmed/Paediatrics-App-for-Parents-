@@ -1,6 +1,7 @@
 
 import React, { useMemo, useEffect, useState, lazy, Suspense } from 'react';
 import { Layout } from './components/Layout';
+import { Icon } from './components/Icon';
 import { ChildProfileSetup } from './components/ChildProfileSetup';
 import { NavigationProvider, useNavigation } from './context/NavigationContext';
 import { ChildProfileProvider, useChildProfile } from './context/ChildProfileContext';
@@ -15,7 +16,6 @@ import { isLockEnabled, isUnlocked, lockNow } from './utils/vault';
 
 const AUTO_LOCK_AFTER_MS = 5 * 60 * 1000;
 import { ViewType } from './types';
-import { Icon } from './components/Icon';
 import { AI_ENABLED, PROMPT_TOOL_ENABLED } from './config/features';
 
 // Each screen is loaded on demand so the first page doesn't download the whole app.
