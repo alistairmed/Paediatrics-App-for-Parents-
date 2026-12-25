@@ -1,10 +1,12 @@
 import { ChildProfile } from '../types';
 import { readItem, writeItem, removeItem } from '../utils/vault';
+import { momentsKey } from '../utils/moments';
 
 /**
  * Storage layout for more than one child:
  *   pedipulse_children           { activeId, children: [{ id, ...profile }] }
  *   pedipulse_history:<childId>  that child's medical history
+ *   pedipulse_moments_<childId>  that child's Moments album (prototype)
  * Before any child is added, history is kept under the "guest" id.
  */
 export interface ChildRecord extends ChildProfile {
@@ -72,6 +74,7 @@ export function updateChild(state: ChildrenState, id: string, profile: ChildProf
 
 export function removeChild(state: ChildrenState, id: string): ChildrenState {
   removeItem(historyKey(id));
+  removeItem(momentsKey(id));
   const children = state.children.filter(c => c.id !== id);
   const activeId = state.activeId === id ? (children[0]?.id ?? null) : state.activeId;
   return { activeId, children };
