@@ -71,4 +71,12 @@ describe('Age description', () => {
     expect(describeAge('2024-08-01')).toBe('2 years, 2 months');
     vi.useRealTimers();
   });
+
+  test('Removing a child also deletes their Moments album', async () => {
+    const c = await load();
+    let state = c.addChild({ activeId: null, children: [] }, profile('Mia'), 'k1');
+    localStorage.setItem('pedipulse_moments_k1', '[]');
+    state = c.removeChild(state, 'k1');
+    expect(localStorage.getItem('pedipulse_moments_k1')).toBeNull();
+  });
 });
