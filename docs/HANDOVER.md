@@ -25,7 +25,7 @@ Status at 17 November 2026. Read `CLAUDE.md` first (map, commands, rules); this 
 2. **Native builds:** build the AAB and the iOS archive on a Mac or PC with Android Studio and Xcode (`docs/STORE_RELEASE.md` section 2). Set `YOUR_TEAM_ID` in `ios/ExportOptions.plist` and the `PAEDS_POUCH_*` signing variables. Never commit keys.
 3. **iPad:** the iOS app targets iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`). Either provide 13" iPad screenshots or switch to iPhone-only.
 4. **Real-phone test:** `docs/STORE_RELEASE.md` section 8, especially Face ID or fingerprint, reminders and backup restore. These native paths are unit-tested but untested on devices.
-5. **Before switching AI on:** a shared usage store (Vercel KV; `api/_lib/usageStore.ts` has the interface), the Vercel Firewall rule, monthly spend limits, and a privacy review of the APP 8 wording.
+5. **Before switching AI on:** connect Upstash Redis for the shared usage store (code is ready; docs/AI_SAFEGUARDS.md), the Vercel Firewall rule, monthly spend limits, and a privacy review of the APP 8 wording.
 6. **Reviews:** MDO/indemnity, TGA exclusion advice, privacy lawyer, and a clinical check of the NIP vaccine list (`clinical/vaccineSchedule.ts`) against health.gov.au.
 7. **Store consoles:** Play (closed test of 12 testers for 14 days for personal accounts; health apps declaration; Data safety) and App Store Connect (privacy labels, review notes), per `docs/STORE_RELEASE.md`.
 
