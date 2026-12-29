@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useChildProfile } from '../context/ChildProfileContext';
 import { useToast } from '../context/ToastContext';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { Logo } from './Logo';
+import { Icon, IconName } from './Icon';
 import {
   CollectedMoment, MOMENT_CATALOGUE, MomentDef, collectMoment, customId, formatMomentDate,
   momentsKey, newestFirst, removeMoment, todayIso,
@@ -14,6 +14,15 @@ const TONES: Record<MomentDef['tone'], { on: string; ring: string; text: string 
   amber: { on: 'bg-amber-50 border-amber-300', ring: 'bg-amber-600', text: 'text-amber-900' },
   navy: { on: 'bg-ink-50 border-ink-300', ring: 'bg-ink-800', text: 'text-ink-900' },
 };
+
+/** Sticker art for each card. Custom moments get the pencil. */
+export const MOMENT_ICONS: Record<string, IconName> = {
+  'first-smile': 'sun', 'first-laugh': 'sparkle', 'rolled-over': 'wind', 'sat-up': 'child',
+  'first-tooth': 'star', 'first-food': 'leaf', 'crawling': 'footprints', 'stood-up': 'sprout',
+  'first-steps': 'rocket', 'waved': 'wave', 'clapped': 'heart', 'first-word': 'chat',
+  'fed-self': 'bowl', 'first-haircut': 'scissors', 'first-friend': 'family', 'first-day': 'flag',
+};
+const iconFor = (id: string): IconName => MOMENT_ICONS[id] ?? 'pencil';
 
 const EMPTY: CollectedMoment[] = [];
 const field = 'w-full min-h-[44px] px-4 py-3 bg-white border-2 border-ink-200 focus:border-terracotta-500 rounded-2xl font-bold text-base text-ink-800';
@@ -33,6 +42,8 @@ export const MomentsAlbum: React.FC = () => {
   const byId = useMemo(() => new Map(moments.map(m => [m.id, m])), [moments]);
   const customs = useMemo(() => newestFirst(moments.filter(m => m.custom)), [moments]);
   const name = childProfile?.name.split(' ')[0] || 'your child';
+  const recent = useMemo(() => newestFirst(moments).slice(0, 3), [moments]);
+  const all = useMemo(() => newestFirst(moments).reverse(), [moments]);
 
   const open = (id: string, title: string, custom = false) => {
     const existing = byId.get(id);
@@ -74,7 +85,7 @@ export const MomentsAlbum: React.FC = () => {
           } ${justCollected === id ? 'animate-in zoom-in-75 duration-500' : ''}`}
         >
           <span className={`w-12 h-12 rounded-full flex items-center justify-center ${got ? t.ring : 'bg-ink-100'}`}>
-            <span className={`w-9 h-9 rounded-full bg-white flex items-center justify-center ${got ? '' : 'opacity-40 grayscale'}`}><Logo className="w-7 h-7" /></span>
+            <span className={`w-9 h-9 rounded-full bg-white flex items-center justify-center ${got ? t.text : 'text-ink-400'}`}><Icon name={iconFor(id)} className="w-6 h-6" /></span>
           </span>
           <span>
             <span className={`block font-black leading-tight ${got ? t.text : 'text-ink-700'}`}>{got?.title ?? title}</span>
@@ -97,10 +108,30 @@ export const MomentsAlbum: React.FC = () => {
         <p className="text-sm font-bold text-ink-600 max-w-2xl">
           This is a memory book, not a development check. If you have a worry about how {name} is developing, talk to your GP or child health nurse.
         </p>
-        <p className="text-sm font-black text-ink-700" aria-live="polite">{moments.length === 1 ? '1 moment collected' : `${moments.length} moments collected`}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm font-black text-ink-700" aria-live="polite">{moments.length === 1 ? '1 moment collected' : `${moments.length} moments collected`}</p>
+          {moments.length > 0 && (
+            <button type="button" onClick={() => window.print()} className="print:hidden min-h-[44px] px-5 rounded-2xl bg-white border-2 border-ink-200 font-black text-sm text-ink-800 inline-flex items-center gap-2">
+              <Icon name="printer" className="w-5 h-5" /> Print album
+            </button>
+          )}
+        </div>
       </header>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Moments">
+      {recent.length > 0 && (
+        <section aria-labelledby="recent-moments" className="space-y-3 print:hidden">
+          <h3 id="recent-moments" className="text-sm font-black text-ink-700 uppercase tracking-widest">Recently added</h3>
+          <ul className="flex flex-wrap gap-2">
+            {recent.map(m => (
+              <li key={m.id} className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-white border-2 border-ink-100 text-sm font-bold text-ink-800">
+                <Icon name={iconFor(m.id)} className="w-5 h-5 text-terracotta-700" /> {m.title}, {formatMomentDate(m.date)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 print:hidden" aria-label="Moments">
         {MOMENT_CATALOGUE.map(m => card(m))}
         {customs.map(m => card({ id: m.id, title: m.title, tone: 'amber', custom: true }))}
         <li>
@@ -114,6 +145,17 @@ export const MomentsAlbum: React.FC = () => {
           </button>
         </li>
       </ul>
+
+      {/* What prints: the collected moments in date order, with notes. */}
+      <ol className="hidden print:block space-y-4" aria-label="Album to print">
+        {all.map(m => (
+          <li key={m.id} className="break-inside-avoid border-b border-ink-200 pb-3">
+            <p className="font-black text-ink-900">{m.title}</p>
+            <p className="text-sm font-bold text-ink-700">{formatMomentDate(m.date)}</p>
+            {m.note && <p className="text-sm text-ink-800 mt-1">{m.note}</p>}
+          </li>
+        ))}
+      </ol>
 
       {editing && (
         <div role="dialog" aria-modal="true" aria-labelledby="moment-title" className="fixed inset-0 z-80 bg-ink-900/50 flex items-end sm:items-center justify-center p-4">
