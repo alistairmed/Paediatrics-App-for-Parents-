@@ -44,3 +44,14 @@ test('Home screen cards are real buttons a keyboard can reach', async ({ page })
     await expect(page.getByRole('main').getByRole('button', { name })).toBeVisible();
   }
 });
+
+test('Other screens show icons, not emoji', async ({ page }) => {
+  const views = ['parenting', 'stories', 'bonding', 'milestones', 'redbook', 'sickday', 'screening',
+    'appointments', 'profile', 'handover', 'governance', 'ethics', 'vaccines', 'setup'];
+  for (const view of views) {
+    await openWithChild(page, view);
+    await page.waitForTimeout(300);
+    const text = await page.locator('main').innerText();
+    expect(text.match(new RegExp(EMOJI.source, 'gu')), view).toBeNull();
+  }
+});

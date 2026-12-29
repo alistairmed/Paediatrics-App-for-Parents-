@@ -4,6 +4,7 @@ import { SickDayPlan } from '../types';
 import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { useToast } from '../context/ToastContext';
 import { readImageAsCompressedDataUrl } from '../utils/image';
+import { Icon, type IconName } from './Icon';
 
 export const SickDayPlanView: React.FC = () => {
   const { history, updateHistory } = useMedicalHistory();
@@ -71,13 +72,13 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
                 onClick={copyPlanToClipboard}
                 className="flex-1 md:flex-none px-4 py-3 min-h-[44px] bg-terracotta-50 text-terracotta-800 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-terracotta-100 shadow-xs transition-all flex items-center justify-center gap-2"
             >
-                <span>📋</span> Copy Text
+                <span><Icon name="copy" className="w-5 h-5" /></span> Copy Text
             </button>
             <button 
                 onClick={() => planPhotoRef.current?.click()}
                 className="flex-1 md:flex-none px-4 py-3 min-h-[44px] bg-white border-2 border-ink-300 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-ink-50 text-ink-900 shadow-xs transition-all flex items-center justify-center gap-2"
             >
-                <span>📷</span> {history.sickDayPlan.planPhoto ? 'Update Photo' : 'Capture Photo'}
+                <span><Icon name="camera" className="w-5 h-5" /></span> {history.sickDayPlan.planPhoto ? 'Update Photo' : 'Capture Photo'}
             </button>
             <input type="file" accept="image/*" capture="environment" className="hidden" ref={planPhotoRef} onChange={handlePlanPhotoUpload} />
         </div>
@@ -91,7 +92,7 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
                 {/* EMERGENCY / AMBULANCE SECTION */}
                 <div className="bg-white p-5 sm:p-10 rounded-4xl sm:rounded-[3rem] border-l-12 sm:border-l-24 border-l-terracotta-800 space-y-6 sm:space-y-8 shadow-2xl text-ink-800">
                     <div className="flex items-center gap-3 sm:gap-4">
-                       <span className="text-3xl sm:text-5xl animate-pulse">🚑</span>
+                       <span className="text-3xl sm:text-5xl animate-pulse"><Icon name="alert" className="w-8 h-8" /></span>
                        <div>
                           <p className="text-xs font-black uppercase tracking-widest text-terracotta-700 leading-none">Emergency Threshold</p>
                           <h3 className="text-lg sm:text-2xl font-black tracking-tighter uppercase mt-1">When to call an ambulance (000)</h3>
@@ -164,7 +165,7 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
             {/* Background for ED / Responders */}
             <div className="bg-ink-900/50 p-10 rounded-[3.5rem] border border-white/10 space-y-6 shadow-2xl">
                 <div className="flex items-center gap-4">
-                    <span className="text-3xl">🛡️</span>
+                    <span className="text-3xl"><Icon name="shield" className="w-8 h-8" /></span>
                     <div>
                         <p className="text-xs font-black uppercase tracking-[0.3em] opacity-80 text-terracotta-100">Handover Context for ED Staff</p>
                         <p className="text-xs font-bold text-terracotta-100 uppercase">Vital for non-regular doctors</p>
@@ -181,14 +182,14 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
             {/* Standard Fields Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[
-                    { label: 'Primary Illness Triggers', field: 'triggers', icon: '⚡' },
-                    { label: 'Rescue Medications', field: 'emergencyMeds', icon: '💊' },
-                    { label: 'Specific Fluid Goals', field: 'fluidRequirements', icon: '💧' },
-                    { label: 'Direct Specialist Contact', field: 'emergencyContact', icon: '📞' }
+                    { label: 'Primary Illness Triggers', field: 'triggers', icon: 'alert' },
+                    { label: 'Rescue Medications', field: 'emergencyMeds', icon: 'pill' },
+                    { label: 'Specific Fluid Goals', field: 'fluidRequirements', icon: 'drop' },
+                    { label: 'Direct Specialist Contact', field: 'emergencyContact', icon: 'phone' }
                 ].map((item) => (
                     <div key={item.field} className="bg-white/5 p-8 rounded-[2.5rem] border border-white/10 space-y-3 hover:bg-white/10 transition-colors">
                         <div className="flex items-center gap-2">
-                            <span className="text-lg opacity-70">{item.icon}</span>
+                            <span className="opacity-70"><Icon name={item.icon as IconName} className="w-5 h-5" /></span>
                             <p className="text-xs font-black uppercase tracking-[0.2em]">{item.label}</p>
                         </div>
                         <input 
@@ -206,7 +207,7 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
                 <div className="pt-10 border-t border-white/10 space-y-6">
                 <div className="flex justify-between items-center px-4">
                     <div className="flex items-center gap-3">
-                        <span className="text-2xl">📸</span>
+                        <span className="text-2xl"><Icon name="camera" className="w-7 h-7" /></span>
                         <p className="text-xs font-black uppercase tracking-[0.3em] opacity-80">Attached Physical Reference</p>
                     </div>
                     <button onClick={() => updateSickDayField('planPhoto', '')} className="text-xs font-black uppercase text-terracotta-300 hover:text-white transition-colors">Remove Photo</button>
@@ -220,7 +221,7 @@ FLUID REQS: ${p.fluidRequirements || 'Standard'}
       </div>
 
       <div className="bg-white p-10 rounded-[3rem] border border-ink-100 shadow-lg flex items-center gap-8">
-        <div className="w-20 h-20 bg-terracotta-50 text-terracotta-700 rounded-4xl flex items-center justify-center text-4xl shadow-inner border border-terracotta-100">💡</div>
+        <div className="w-20 h-20 bg-terracotta-50 text-terracotta-700 rounded-4xl flex items-center justify-center text-4xl shadow-inner border border-terracotta-100"><Icon name="lightbulb" className="w-10 h-10" /></div>
         <div>
             <h4 className="text-xl font-black text-ink-800 tracking-tight">Parenting Strategy</h4>
             <p className="text-ink-500 font-medium leading-relaxed max-w-2xl mt-1">

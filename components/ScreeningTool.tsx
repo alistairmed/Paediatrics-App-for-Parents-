@@ -8,6 +8,7 @@ import {
   Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend, Tooltip
 } from 'recharts';
 import { AI_ENABLED } from '../config/features';
+import { Icon, type IconName } from './Icon';
 
 type ResponseOption = { label: string; value: string; color?: string };
 
@@ -199,13 +200,13 @@ export const ScreeningTool: React.FC = () => {
     }
   };
 
-  const getDomainIcon = (domain: string) => {
+  const getDomainIcon = (domain: string): IconName => {
     switch (domain) {
-      case 'Mood': return '🧠';
-      case 'Social': return '🫂';
-      case 'Focus': return '🎯';
-      case 'Development': return '🌱';
-      default: return '🔍';
+      case 'Mood': return 'lightbulb';
+      case 'Social': return 'family';
+      case 'Focus': return 'target';
+      case 'Development': return 'sprout';
+      default: return 'search';
     }
   };
 
@@ -221,7 +222,7 @@ export const ScreeningTool: React.FC = () => {
                 <button onClick={() => {setViewState('hub'); setActiveModKey(null); setAnalysis(null); setShowAnswers(false);}} className="bg-white border border-ink-200 px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xs min-h-[44px]">Back to Checklists</button>
             )}
             {viewState === 'hub' && (
-                <button onClick={handleStartFinder} className="w-full md:w-auto bg-sky-700 text-white px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-[0.15em] shadow-xl hover:bg-sky-800 active:scale-95 transition-all min-h-[44px]">Start Test Finder ✨</button>
+                <button onClick={handleStartFinder} className="w-full md:w-auto bg-sky-700 text-white px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-[0.15em] shadow-xl hover:bg-sky-800 active:scale-95 transition-all min-h-[44px]">Start Test Finder <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /></button>
             )}
         </div>
       </header>
@@ -267,7 +268,7 @@ export const ScreeningTool: React.FC = () => {
                   <div className="space-y-4">
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-2">
-                          <span className="text-2xl">{getDomainIcon(mod.domain)}</span>
+                          <Icon name={getDomainIcon(mod.domain)} className="w-7 h-7" />
                           <span className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs font-black uppercase tracking-widest border ${getDomainColor(mod.domain)}`}>
                               {mod.domain}
                           </span>
@@ -367,7 +368,7 @@ export const ScreeningTool: React.FC = () => {
                       disabled={loading || Object.keys(responses).length < activeMod.questions.length}
                       className="w-full py-7 bg-terracotta-600 text-white rounded-[2.5rem] font-black uppercase tracking-[0.2em] shadow-2xl disabled:bg-ink-200 transition-all hover:bg-terracotta-700 active:scale-95"
                   >
-                      {loading ? 'Preparing…' : 'Finalize & Prepare Handover ✨'}
+                      {loading ? 'Preparing…' : <>Finalize & Prepare Handover <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /></>}
                   </button>
                 ) : (
                   <div className="space-y-3">
@@ -391,7 +392,7 @@ export const ScreeningTool: React.FC = () => {
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
                     <div className="space-y-8">
                         <div className="flex items-center gap-6">
-                            <div className="w-20 h-20 bg-sky-50 text-sky-700 rounded-3xl flex items-center justify-center text-5xl shadow-inner border border-sky-100">🔬</div>
+                            <div className="w-20 h-20 bg-sky-50 text-sky-700 rounded-3xl flex items-center justify-center text-5xl shadow-inner border border-sky-100"><Icon name="flask" className="w-12 h-12" /></div>
                             <div>
                                 <h3 className="text-4xl font-black text-ink-800 leading-none tracking-tight">Pattern Insight</h3>
                                 <p className="text-xs font-black uppercase tracking-[0.3em] text-sky-700 mt-2">Clinical Synthesis for Specialist</p>
@@ -404,7 +405,7 @@ export const ScreeningTool: React.FC = () => {
                             <div className="space-y-4">
                                 {analysis.actionableTips?.map((t: string, i: number) => (
                                     <div key={i} className="bg-sky-50/50 p-6 rounded-3xl border border-sky-100 flex gap-6 shadow-xs group hover:bg-white transition-all">
-                                        <span className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-2xl shrink-0 shadow-xs group-hover:scale-110 transition-transform">📋</span>
+                                        <span className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-2xl shrink-0 shadow-xs group-hover:scale-110 transition-transform"><Icon name="copy" className="w-7 h-7" /></span>
                                         <p className="text-sm font-black text-sky-950 leading-snug">{t}</p>
                                     </div>
                                 ))}

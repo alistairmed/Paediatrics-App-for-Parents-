@@ -10,6 +10,7 @@ import { AiOffNotice } from './AiOffNotice';
 import { planVaccineReminders } from '../clinical/vaccineReminders';
 import { remindersSupported, remindersEnabled, enableVaccineReminders, disableVaccineReminders, syncVaccineReminders } from '../services/vaccineNotifications';
 import { syncNipRecords, nipStatuses, NIP_STATUS_LABEL, NIP_FOOTNOTE, NIP_EXTRAS_NOTE, formatNipDate, NipStatus } from '../clinical/vaccineSchedule';
+import { Icon } from './Icon';
 
 const BADGE: Record<NipStatus, string> = {
   given: 'bg-sky-soft text-ink',
@@ -229,8 +230,8 @@ export const VaccineTracker: React.FC = () => {
                       </div>
                       <p className="text-xs font-black text-ink-600 mt-2 uppercase tracking-widest flex items-center gap-2">
                         {vaccine.status === 'completed' 
-                          ? <span>📅 Administered: {vaccine.receivedDate ? new Date(vaccine.receivedDate).toLocaleDateString('en-AU') : '--'}</span> 
-                          : <span>📅 {nip?.visit.schoolProgram ? 'From about' : 'Due'}: {nip ? formatNipDate(nip.dueDate) : new Date(vaccine.dueDate).toLocaleDateString('en-AU')}</span>
+                          ? <span><Icon name="calendar" className="w-4 h-4 inline-block align-[-0.125em]" /> Administered: {vaccine.receivedDate ? new Date(vaccine.receivedDate).toLocaleDateString('en-AU') : '--'}</span> 
+                          : <span><Icon name="calendar" className="w-4 h-4 inline-block align-[-0.125em]" /> {nip?.visit.schoolProgram ? 'From about' : 'Due'}: {nip ? formatNipDate(nip.dueDate) : new Date(vaccine.dueDate).toLocaleDateString('en-AU')}</span>
                         }
                       </p>
                     </div>
@@ -334,13 +335,13 @@ export const VaccineTracker: React.FC = () => {
         <div className="lg:col-span-1">
           {loadingInfo ? (
             <div className="bg-white p-12 rounded-[4rem] border border-ink-100 shadow-xs sticky top-8 animate-pulse text-center space-y-6">
-              <div className="w-20 h-20 bg-terracotta-50 rounded-full flex items-center justify-center mx-auto text-4xl">🔬</div>
+              <div className="w-20 h-20 bg-terracotta-50 rounded-full flex items-center justify-center mx-auto text-4xl"><Icon name="flask" className="w-10 h-10" /></div>
               <p className="text-ink-600 font-black uppercase tracking-widest text-xs">Loading information…</p>
             </div>
           ) : infoError ? (
             <div className="bg-white p-8 rounded-[3rem] border border-terracotta-200 shadow-xl sticky top-8 space-y-4">
               <div className="bg-terracotta-50 border-2 border-terracotta-200 rounded-2xl p-6 space-y-3">
-                <p className="font-black text-terracotta-800 text-sm">⚠️ {infoError.message}</p>
+                <p className="font-black text-terracotta-800 text-sm"><Icon name="alert" className="w-4 h-4 inline-block align-[-0.125em]" /> {infoError.message}</p>
                 <div className="flex gap-3">
                   <button 
                     onClick={() => handleFetchInfo(infoError.name)} 
@@ -379,7 +380,7 @@ export const VaccineTracker: React.FC = () => {
                   <div className="flex flex-wrap gap-2">
                     {info.sources.map((s: any, i: number) => (
                       <a key={i} href={s.web?.uri} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-ink-600 hover:text-terracotta-600 bg-ink-50 px-3 py-1 rounded-full border border-ink-100 transition-all">
-                        {s.web?.title || 'Health Resource'} ↗
+                        {s.web?.title || 'Health Resource'} <Icon name="external" className="w-4 h-4 inline-block align-[-0.125em]" />
                       </a>
                     ))}
                   </div>
@@ -390,7 +391,7 @@ export const VaccineTracker: React.FC = () => {
             <div className="bg-terracotta-900 p-12 rounded-[4rem] shadow-2xl sticky top-8 text-white relative overflow-hidden group">
               <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-[80px] group-hover:scale-110 transition-transform duration-1000"></div>
               <div className="relative z-10">
-                <span className="text-6xl mb-8 block">🛡️</span>
+                <span className="text-6xl mb-8 block"><Icon name="shield" className="w-14 h-14" /></span>
                 <h4 className="text-2xl font-black mb-6">Why Batch Tracking?</h4>
                 <p className="text-terracotta-100 font-bold text-lg leading-relaxed">
                   Digital record keeping of lot numbers and clinic providers is critical. It enables rapid clinical action if a vaccine batch is recalled or if your child experiences an adverse reaction.

@@ -7,6 +7,7 @@ import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { useNavigation } from '../context/NavigationContext';
 import { useChildProfile } from '../context/ChildProfileContext';
 import { nipStatuses } from '../clinical/vaccineSchedule';
+import { Icon, type IconName } from './Icon';
 
 const INITIAL_CHECKS: HealthCheck[] = [
   { id: '1', ageMilestone: 'Birth', completed: false, notes: '' },
@@ -61,9 +62,9 @@ export const RedBook: React.FC = () => {
   const hasAlerts = alerts.overdueVax.length > 0 || alerts.activeRedFlags.length > 0;
 
   const tabs = [
-    { id: 'checks', label: 'Checks', icon: '🗓️' },
-    { id: 'vax', label: 'Vax', icon: '💉' },
-    { id: 'growth', label: 'Growth', icon: '📉' }
+    { id: 'checks', label: 'Checks', icon: 'calendar' },
+    { id: 'vax', label: 'Vax', icon: 'syringe' },
+    { id: 'growth', label: 'Growth', icon: 'chart' }
   ];
 
   return (
@@ -72,14 +73,14 @@ export const RedBook: React.FC = () => {
         <div className="bg-white rounded-3xl border-2 border-terracotta-500 shadow-xl overflow-hidden animate-in slide-in-from-top-4">
           <div className="bg-terracotta-600 px-6 py-3 flex items-center justify-between text-white">
             <div className="flex items-center gap-2">
-              <span className="animate-bounce">🚨</span>
+              <span className="animate-bounce"><Icon name="alert" className="w-5 h-5" /></span>
               <h3 className="font-black text-xs uppercase tracking-widest">Clinical Patterns of Concern</h3>
             </div>
           </div>
           <div className="p-5 space-y-4">
             {alerts.overdueVax.length > 0 && (
               <div className="flex items-start gap-3 bg-terracotta-50 p-4 rounded-2xl border border-terracotta-100">
-                <span className="text-xl">💉</span>
+                <span className="text-xl"><Icon name="syringe" className="w-6 h-6" /></span>
                 <div className="flex-1">
                   <p className="font-black text-terracotta-900 text-sm">Vaccines not yet recorded</p>
                   <p className="text-terracotta-800 text-xs font-bold mt-0.5">Overdue: {alerts.overdueVax.map(st => st.visit.name).join(', ')}. Book with your GP or immunisation provider, or record them if they've been given.</p>
@@ -88,7 +89,7 @@ export const RedBook: React.FC = () => {
             )}
             {alerts.activeRedFlags.length > 0 && (
               <div className="flex items-start gap-3 bg-terracotta-100 p-4 rounded-2xl border border-terracotta-200">
-                <span className="text-xl">🚩</span>
+                <span className="text-xl"><Icon name="flag" className="w-6 h-6" /></span>
                 <div className="flex-1">
                   <p className="font-black text-terracotta-900 text-sm">Things to discuss</p>
                   <p className="text-terracotta-800 text-xs font-bold mt-0.5">You've noted {alerts.activeRedFlags.length} {alerts.activeRedFlags.length === 1 ? 'item' : 'items'} on the milestones page. Talk to your GP or child health nurse about them.</p>
@@ -110,8 +111,8 @@ export const RedBook: React.FC = () => {
       <nav className="sticky top-[58px] md:top-0 z-40 bg-cream/80 backdrop-blur-md py-2">
         <div className="bg-white p-1 rounded-full border border-ink-200 shadow-xs flex items-center">
           {tabs.map(tab => (
-            <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`flex-1 py-3.5 rounded-full font-black transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 ${activeTab === tab.id ? 'bg-terracotta-600 text-white shadow-md' : 'text-ink-500 hover:bg-ink-50'}`}>
-              <span className="text-lg">{tab.icon}</span>
+            <button key={tab.id} aria-label={tab.label} aria-pressed={activeTab === tab.id} onClick={() => setActiveTab(tab.id as any)} className={`flex-1 py-3.5 rounded-full font-black transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 ${activeTab === tab.id ? 'bg-terracotta-600 text-white shadow-md' : 'text-ink-500 hover:bg-ink-50'}`}>
+              <Icon name={tab.icon as IconName} className="w-5 h-5" />
               <span className="hidden sm:inline">{tab.label}</span>
             </button>
           ))}
@@ -178,7 +179,7 @@ export const RedBook: React.FC = () => {
                                     onClick={() => handleScheduleCheck(check.ageMilestone)}
                                     className="flex-1 py-4 bg-terracotta-600 text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-xl hover:bg-terracotta-700 transition-all active:scale-95"
                                 >
-                                    🗓️ Schedule Review
+                                    <Icon name="calendar" className="w-4 h-4 inline-block align-[-0.125em]" /> Schedule Review
                                 </button>
                                 <button 
                                     onClick={() => toggleCheck(check.id)}

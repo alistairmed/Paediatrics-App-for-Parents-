@@ -7,6 +7,7 @@ import { analyzeMedicalProfile, AiError } from '../services/ai';
 import { useToast } from '../context/ToastContext';
 import { PREMIUM_ENABLED } from '../config/features';
 import { PremiumComingSoon } from './PremiumNotice';
+import { Icon } from './Icon';
 
 export const HandoverSummary: React.FC = () => {
   const { history, latestWeight } = useMedicalHistory();
@@ -84,7 +85,7 @@ export const HandoverSummary: React.FC = () => {
         <div className="space-y-8">
           <div className="bg-white p-10 rounded-[3.5rem] border border-ink-100 shadow-xl space-y-8 animate-in fade-in">
              <div className="flex items-center gap-3">
-                <span className="text-2xl">🛡️</span>
+                <span className="text-2xl"><Icon name="shield" className="w-7 h-7" /></span>
                 <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Review Data Before Export</h3>
              </div>
              <p className="text-ink-500 font-medium">Deselect any acute logs you do not wish to include in the formal handover.</p>
@@ -99,7 +100,7 @@ export const HandoverSummary: React.FC = () => {
                       <p className="font-black text-ink-800">{log.timestamp} - {log.type}</p>
                       <p className="text-sm font-bold text-ink-500">{log.value}</p>
                     </div>
-                    <span className="text-xl">{excludedLogs.has(log.id) ? '⭕' : '✅'}</span>
+                    <span className="text-xl"><Icon name={excludedLogs.has(log.id) ? 'close' : 'check'} className="w-6 h-6" /></span>
                   </button>
                 ))}
              </div>
@@ -124,7 +125,7 @@ export const HandoverSummary: React.FC = () => {
                       Synthesizing...
                     </>
                   ) : (
-                    <>✨ Generate AI Narrative</>
+                    <><Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /> Generate AI Narrative</>
                   )}
                 </button>
               ) : (
@@ -134,7 +135,7 @@ export const HandoverSummary: React.FC = () => {
 
             {aiError && (
               <div className="bg-terracotta-50 border-2 border-terracotta-200 rounded-2xl p-6 space-y-3">
-                <p className="font-black text-terracotta-800 text-sm">⚠️ {aiError}</p>
+                <p className="font-black text-terracotta-800 text-sm"><Icon name="alert" className="w-4 h-4 inline-block align-[-0.125em]" /> {aiError}</p>
                 <div className="flex gap-3">
                   <button onClick={handleGenerateAiISBAR} className="px-5 py-2 bg-terracotta-600 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-terracotta-700 transition-all">
                     Try Again
@@ -230,7 +231,7 @@ export const HandoverSummary: React.FC = () => {
               <p className="text-ink-700 font-bold leading-relaxed">{handover.background.pastMedicalHistory}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                  {handover.background.medications.map(m => (
-                   <div key={m} className="bg-emerald-50 p-3 rounded-xl border border-emerald-100 text-emerald-800 font-black text-xs">💊 {m}</div>
+                   <div key={m} className="bg-emerald-50 p-3 rounded-xl border border-emerald-100 text-emerald-800 font-black text-xs"><Icon name="pill" className="w-4 h-4 inline-block align-[-0.125em]" /> {m}</div>
                  ))}
               </div>
            </section>
@@ -240,7 +241,7 @@ export const HandoverSummary: React.FC = () => {
               <section className="space-y-4">
                  <h3 className="text-sky-700 font-black uppercase text-xs tracking-[0.3em] border-b border-sky-50 pb-2">Assessment</h3>
                  <p className="text-ink-500 text-sm">Growth Record: {handover.assessment.latestGrowth ? `${handover.assessment.latestGrowth.weight}kg @ ${handover.assessment.latestGrowth.age}mo` : 'Not recorded'}</p>
-                 <p className="text-terracotta-700 font-black text-xs uppercase tracking-widest">{handover.assessment.overdueVaccines.length > 0 ? '⚠️ Immunisations Overdue' : '✅ Immunisations Up to Date'}</p>
+                 <p className="text-terracotta-700 font-black text-xs uppercase tracking-widest">{handover.assessment.overdueVaccines.length > 0 ? <><Icon name="alert" className="w-4 h-4 inline-block align-[-0.125em]" /> Immunisations Overdue</> : <><Icon name="check" className="w-4 h-4 inline-block align-[-0.125em]" /> Immunisations Up to Date</>}</p>
               </section>
               <section className="space-y-4">
                  <h3 className="text-amber-700 font-black uppercase text-xs tracking-[0.3em] border-b border-amber-50 pb-2">Recommendation</h3>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { isLockEnabled, enableLock, disableLock, lockNow } from '../utils/vault';
 import { useToast } from '../context/ToastContext';
 import { biometricsAvailable, biometricUnlockEnabled, enableBiometricUnlock, disableBiometricUnlock } from '../services/biometricUnlock';
+import { Icon } from './Icon';
 
 const MIN_LENGTH = 6;
 
@@ -94,7 +95,7 @@ export const PasscodeSettings: React.FC = () => {
   return (
     <section className="bg-white p-6 sm:p-10 rounded-4xl sm:rounded-[3rem] border border-ink-100 shadow-xl space-y-4">
       <div className="flex items-center gap-3">
-        <span className="text-2xl" aria-hidden="true">🔐</span>
+        <span className="text-2xl" aria-hidden="true"><Icon name="lock" className="w-7 h-7" /></span>
         <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Passcode Lock</h3>
         <span className={`ml-auto px-3 py-1 rounded-full text-xs font-black ${enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-ink-100 text-ink-600'}`}>{enabled ? 'On' : 'Off'}</span>
       </div>

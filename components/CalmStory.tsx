@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { generateCalmingStory, AiError } from '../services/ai';
 import { AI_ENABLED } from '../config/features';
 import { AiOffNotice } from './AiOffNotice';
+import { Icon, type IconName } from './Icon';
 
 // Audio decoding helpers as per guidelines
 function decode(base64: string) {
@@ -83,11 +84,11 @@ export const CalmStory: React.FC = () => {
   };
 
   const themes = [
-    { name: 'Gentle Forest', icon: '🌲' },
-    { name: 'Under the Sea', icon: '🌊' },
-    { name: 'Cloud Kingdom', icon: '☁️' },
-    { name: 'Space Journey', icon: '🚀' },
-    { name: 'Secret Garden', icon: '🌸' },
+    { name: 'Gentle Forest', icon: 'leaf' },
+    { name: 'Under the Sea', icon: 'wave' },
+    { name: 'Cloud Kingdom', icon: 'cloud' },
+    { name: 'Space Journey', icon: 'rocket' },
+    { name: 'Secret Garden', icon: 'sprout' },
   ];
 
   const getFallbackStoryText = () => {
@@ -141,7 +142,7 @@ export const CalmStory: React.FC = () => {
                       : 'bg-white border-ink-50 text-ink-600 hover:border-terracotta-100 hover:bg-ink-50'
                   }`}
                 >
-                  <span className="text-4xl filter drop-shadow-md">{t.icon}</span>
+                  <span className="text-4xl filter drop-shadow-md"><Icon name={t.icon as IconName} className="w-10 h-10" /></span>
                   <span className="text-xs font-black uppercase tracking-widest">{t.name}</span>
                 </button>
               ))}
@@ -150,7 +151,7 @@ export const CalmStory: React.FC = () => {
 
           {isPlaying && (
             <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-6 space-y-2 flex items-center gap-4">
-              <span className="text-3xl animate-pulse">🔊</span>
+              <span className="text-3xl animate-pulse"><Icon name="speaker" className="w-8 h-8" /></span>
               <div>
                 <p className="font-black text-emerald-900 text-sm">A soothing audio story is playing now!</p>
                 <p className="text-emerald-700 text-xs font-bold">Adjust volume on your device to keep it calm and comfortable.</p>
@@ -160,7 +161,7 @@ export const CalmStory: React.FC = () => {
 
           {errorMessage && (
             <div className="bg-terracotta-50 border-2 border-terracotta-200 rounded-2xl p-6 space-y-3">
-              <p className="font-black text-terracotta-800 text-sm">⚠️ {errorMessage}</p>
+              <p className="font-black text-terracotta-800 text-sm"><Icon name="alert" className="w-4 h-4 inline-block align-[-0.125em]" /> {errorMessage}</p>
               <div className="flex gap-3">
                 <button 
                   onClick={handleGenerate} 
@@ -193,7 +194,7 @@ export const CalmStory: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <span className="text-xl">🔊</span> Play CalmCast Story
+                  <span className="text-xl"><Icon name="speaker" className="w-6 h-6" /></span> Play CalmCast Story
                 </>
               )}
             </button>
@@ -209,7 +210,7 @@ export const CalmStory: React.FC = () => {
                 onClick={() => setShowManualStory(!showManualStory)} 
                 className="text-xs font-black text-terracotta-600 uppercase tracking-widest hover:underline flex items-center gap-2"
               >
-                📖 {showManualStory ? 'Hide Read-Aloud Bedtime Story' : 'Read a Calm Bedtime Story Manually'}
+                <Icon name="book" className="w-4 h-4 inline-block align-[-0.125em]" /> {showManualStory ? 'Hide Read-Aloud Bedtime Story' : 'Read a Calm Bedtime Story Manually'}
               </button>
 
               {showManualStory && (
@@ -229,7 +230,7 @@ export const CalmStory: React.FC = () => {
 
       <div className="bg-terracotta-50 p-8 rounded-[2.5rem] border border-terracotta-100 flex items-center gap-6 max-w-2xl">
         <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-terracotta-50 shrink-0">
-          💡
+          <Icon name="lightbulb" className="w-8 h-8" />
         </div>
         <p className="text-terracotta-800 text-sm font-bold leading-relaxed">
           "Try generating a story when your child feels anxious about a check-up. Use their favorite animals in the theme to build a positive clinical association."
