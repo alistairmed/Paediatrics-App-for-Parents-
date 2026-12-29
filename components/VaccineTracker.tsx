@@ -2,6 +2,8 @@ import { AiText } from './AiText';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Vaccination } from '../types';
 import { getVaccineAdvice, AiError } from '../services/ai';
+import { AnswerSources } from './AnswerSources';
+import { TrustedSource, trustedSource } from '../clinical/trustedSources';
 import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { useChildProfile } from '../context/ChildProfileContext';
 import { useToast } from '../context/ToastContext';
@@ -25,7 +27,7 @@ export const VaccineTracker: React.FC = () => {
   const [remindersOn, setRemindersOn] = useState(remindersEnabled);
   const { showToast } = useToast();
   
-  const [info, setInfo] = useState<{ name: string; text: string; sources: any[] } | null>(null);
+  const [info, setInfo] = useState<{ name: string; text: string; sources: any[]; cited: TrustedSource[] } | null>(null);
   const [loadingInfo, setLoadingInfo] = useState(false);
   const [infoError, setInfoError] = useState<{ name: string; message: string } | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -121,7 +123,7 @@ export const VaccineTracker: React.FC = () => {
     setInfo(null);
     try {
       const advice = await getVaccineAdvice(name);
-      setInfo({ name, text: advice.text, sources: advice.sources });
+      setInfo({ name, text: advice.text, sources: advice.sources, cited: advice.cited });
     } catch (e: any) {
       console.error(e);
       if (e instanceof AiError) {
@@ -355,7 +357,8 @@ export const VaccineTracker: React.FC = () => {
                       setInfo({
                         name: infoError.name,
                         text: found ? found.description : "Official NIP guidance: Consult your GP or Maternal and Child Health Nurse for routine immunisation advice.",
-                        sources: [{ web: { uri: "https://www.health.gov.au/topics/immunisation", title: "Australian Government Department of Health Immunisation" } }]
+                        sources: [],
+                        cited: [trustedSource('nip')!],
                       });
                       setInfoError(null);
                     }} 
@@ -373,19 +376,7 @@ export const VaccineTracker: React.FC = () => {
               <h3 className="text-3xl font-black text-ink-800 mb-8 leading-tight">{info.name}</h3>
               <AiText text={info.text} className="space-y-3 text-sm leading-relaxed font-bold text-ink-600 border-l-4 border-ink-50 pl-8 mb-8" />
               
-              {/* Display mandatory grounding sources when Google Search is used */}
-              {info.sources.length > 0 && (
-                <div className="mt-8 pt-6 border-t border-ink-50 space-y-4 relative z-10">
-                  <p className="text-xs font-black text-terracotta-600 uppercase tracking-widest">Sources</p>
-                  <div className="flex flex-wrap gap-2">
-                    {info.sources.map((s: any, i: number) => (
-                      <a key={i} href={s.web?.uri} target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-ink-600 hover:text-terracotta-600 bg-ink-50 px-3 py-1 rounded-full border border-ink-100 transition-all">
-                        {s.web?.title || 'Health Resource'} <Icon name="external" className="w-4 h-4 inline-block align-[-0.125em]" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <AnswerSources cited={info.cited} web={info.sources} />
             </div>
           ) : (
             <div className="bg-terracotta-900 p-12 rounded-[4rem] shadow-2xl sticky top-8 text-white relative overflow-hidden group">
