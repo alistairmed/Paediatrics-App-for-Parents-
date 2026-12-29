@@ -35,6 +35,7 @@ export const AI_FEATURES = {
   'report-reading': { tier: 'free', label: 'Read a letter', maxOutputTokens: 2000 },
   'handover': { tier: 'premium', label: 'Handover and GP letter summary', maxOutputTokens: 6000 },
   'parenting-guidance': { tier: 'premium', label: 'In-depth parenting guidance', maxOutputTokens: 6000 },
+  'voice-log': { tier: 'premium', label: 'Sick day log from what you said', maxOutputTokens: 800 },
 } as const satisfies Record<string, AiFeatureConfig>;
 
 export type AiFeature = keyof typeof AI_FEATURES;
