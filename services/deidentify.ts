@@ -46,13 +46,17 @@ export function scrubText(text: string | undefined, childName?: string, otherNam
   return out.trim();
 }
 
-export function deidentifiedSummary({ history, childName, age, sex, linkedEvents }: SummaryInput) {
-  // People the record already names: care team, appointment providers and family.
-  const otherNames = [
+/** People the record already names: care team, appointment providers and family. */
+export function knownNames(history: Partial<MedicalHistory>): string[] {
+  return [
     ...(history.specialists || []).map(p => p.name),
     ...(history.appointments || []).map(a => a.provider),
     ...(history.familyHistory?.members || []).map(m => (m as { name?: string }).name),
   ].filter((n): n is string => typeof n === 'string');
+}
+
+export function deidentifiedSummary({ history, childName, age, sex, linkedEvents }: SummaryInput) {
+  const otherNames = knownNames(history);
   const scrub = (t?: string) => scrubText(t, childName, otherNames);
   const cutoff = Date.now() - 14 * 24 * 60 * 60 * 1000;
   return {

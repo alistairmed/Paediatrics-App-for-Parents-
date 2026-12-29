@@ -6,6 +6,8 @@ import { apiUrl } from '../config/platform';
 import { AI_FEATURES, AiFeature } from '../config/aiFeatures';
 import { ensureAiConsent, takeAiQuota, refundAiQuota, AI_DAILY_LIMIT, getPremiumCode } from './aiGuard';
 import { deidentifiedSummary, SummaryInput } from './deidentify';
+import { splitCitations, withCitationInstruction } from './citations';
+import type { TrustedSource } from '../clinical/trustedSources';
 import { Appointment, MedicalHistory } from '../types';
 
 export type AiErrorType = 'RATE_LIMIT' | 'AUTH' | 'TIMEOUT' | 'NETWORK' | 'DISABLED' | 'CONSENT' | 'PREMIUM' | 'BUSY' | 'UNKNOWN';
@@ -29,6 +31,20 @@ export interface AiResponse {
   sources: { web: { uri: string; title?: string } }[];
   audio?: string;
 }
+
+/** An AI answer for parents to read, with the trusted sources it names. */
+export interface SourcedAnswer {
+  text: string;
+  /** Web pages from Google Search grounding, when the feature searches. */
+  sources: { web: { uri: string; title?: string } }[];
+  /** Trusted sources the answer says it is based on (clinical/trustedSources.ts). */
+  cited: TrustedSource[];
+}
+
+const sourced = (data: AiResponse): SourcedAnswer => {
+  const { text, cited } = splitCitations(data.text || '');
+  return { text, sources: data.sources || [], cited };
+};
 
 /**
  * Calls the single AI endpoint (/api/ai) with a 30s timeout. The tier comes
@@ -191,51 +207,45 @@ export const generateCalmingStory = async (theme: string) => {
   return spoken.audio;
 };
 
-export const getVaccineAdvice = async (vaccineName: string) => {
+export const getVaccineAdvice = async (vaccineName: string): Promise<SourcedAnswer> => {
   const prompt = `Provide a general explanation of the ${vaccineName} vaccine in the context of the Australian National Immunisation Program. Include what it protects against, common side effects, and why it is important. Base it on the Australian Immunisation Handbook. Do not advise delaying, skipping or changing any vaccine; for questions about this child's vaccines, refer the parent to their GP or immunisation provider. Spell out "degree Celsius" for any temperature mentions.`;
 
   const data = await callAi({
     feature: 'vaccine-information',
-    contents: prompt,
+    contents: withCitationInstruction(prompt),
     config: { tools: [{ googleSearch: {} }] },
   });
 
-  const text = data.text || '';
-  const sources = data.sources || [];
-
-  return { text, sources };
+  return sourced(data);
 };
 
-export const getParentingAdvice = async (ageGroup: string, challenge: string) => {
+export const getParentingAdvice = async (ageGroup: string, challenge: string): Promise<SourcedAnswer> => {
   const prompt = `Provide evidence-based parenting strategies for a child in the ${ageGroup} age group facing the following challenge: "${challenge}". Reference reliable Australian resources like the Raising Children Network or RCH Melbourne.`;
 
   const data = await callAi({
     feature: 'parenting-tips',
-    contents: prompt,
+    contents: withCitationInstruction(prompt),
     config: { tools: [{ googleSearch: {} }] },
   });
 
-  const text = data.text || '';
-  const sources = data.sources || [];
-
-  return { text, sources };
+  return sourced(data);
 };
 
 /** Premium: longer, structured parenting guidance. No child details are sent. */
-export const getParentingGuidance = async (ageGroup: string, challenge: string) => {
+export const getParentingGuidance = async (ageGroup: string, challenge: string): Promise<SourcedAnswer> => {
   const prompt = `Write in-depth, evidence-based parenting guidance for a child in the ${ageGroup} age group, about this challenge: "${challenge}".
   Structure it as: what is typical at this age; why it may be happening; practical strategies to try over the next few weeks; how to look after yourself as a parent; and questions to ask your GP or child health nurse.
   Refer to reliable Australian resources such as the Raising Children Network and RCH Melbourne. Do not diagnose, and do not give medicine or dose advice.`;
 
   const data = await callAi({
     feature: 'parenting-guidance',
-    contents: prompt,
+    contents: withCitationInstruction(prompt),
   });
 
-  return { text: data.text || '', sources: [] };
+  return { ...sourced(data), sources: [] };
 };
 
-export const explainMedicalTerm = async (term: string, ageGroup: string = 'infant') => {
+export const explainMedicalTerm = async (term: string, ageGroup: string = 'infant'): Promise<SourcedAnswer> => {
   const prompt = `Explain the medical term or condition "${term}" for a parent with a child in the "${ageGroup}" group.
   Use simple, supportive language.
   Format your response clearly with:
@@ -247,13 +257,10 @@ export const explainMedicalTerm = async (term: string, ageGroup: string = 'infan
 
   const data = await callAi({
     feature: 'medical-term',
-    contents: prompt,
+    contents: withCitationInstruction(prompt),
   });
 
-  const text = data.text || '';
-  const sources = data.sources || [];
-
-  return { text, sources };
+  return sourced(data);
 };
 
 /** The prompt for appointment questions: practical questions for the parent, no clinical judgement. */

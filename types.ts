@@ -294,6 +294,7 @@ export const VIEW_TYPES = [
   'terms',
   'summary',
   'promptlab',
+  'moments',
 ] as const;
 
 export type ViewType = typeof VIEW_TYPES[number];

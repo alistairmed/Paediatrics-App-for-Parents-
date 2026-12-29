@@ -1,6 +1,7 @@
 import { AiText } from './AiText';
 import React, { useState, useEffect } from 'react';
-import { getParentingAdvice, getParentingGuidance, explainMedicalTerm, AiError } from '../services/ai';
+import { getParentingAdvice, getParentingGuidance, explainMedicalTerm, AiError, SourcedAnswer } from '../services/ai';
+import { AnswerSources } from './AnswerSources';
 import { PremiumComingSoon } from './PremiumNotice';
 import { AI_ENABLED, PREMIUM_ENABLED } from '../config/features';
 import { AiOffNotice } from './AiOffNotice';
@@ -191,12 +192,12 @@ export const ParentingTips: React.FC<ParentingTipsProps> = ({ preselectedChallen
   const [age, setAge] = useState('Toddler (1-3 years)');
   const [challenge, setChallenge] = useState('');
   const [loading, setLoading] = useState(false);
-  const [advice, setAdvice] = useState<{ text: string; sources: any[] } | null>(null);
+  const [advice, setAdvice] = useState<SourcedAnswer | null>(null);
   const [adviceError, setAdviceError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'tips' | 'mentalhealth' | 'clinical' | 'literacy'>('literacy');
   
   const [searchQuery, setSearchQuery] = useState('');
-  const [aiTermExplanation, setAiTermExplanation] = useState<{ text: string, sources: any[] } | null>(null);
+  const [aiTermExplanation, setAiTermExplanation] = useState<SourcedAnswer | null>(null);
   const [termError, setTermError] = useState<string | null>(null);
   const [literacyLoading, setLiteracyLoading] = useState(false);
   const [literacyCategory, setLiteracyCategory] = useState('All');
@@ -354,18 +355,7 @@ export const ParentingTips: React.FC<ParentingTipsProps> = ({ preselectedChallen
                   <AiText text={aiTermExplanation.text} className="space-y-4 text-ink-800 leading-relaxed font-bold border-l-4 border-ink-100 pl-8 text-lg" />
                </div>
 
-               {aiTermExplanation.sources.length > 0 && (
-                 <div className="pt-10 mt-10 border-t border-ink-100 space-y-4 relative z-10">
-                    <p className="text-xs font-black text-emerald-700 uppercase tracking-widest">Scientific Grounding</p>
-                    <div className="flex flex-wrap gap-2">
-                      {aiTermExplanation.sources.map((s: any, i: number) => (
-                        <a key={i} href={s.web?.uri} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-ink-600 hover:text-emerald-700 bg-ink-50 px-4 py-2.5 rounded-xl border-2 border-ink-100 transition-all flex items-center gap-2 group">
-                          {s.web?.title || 'Health Resource'} <span className="group-hover:translate-x-1 transition-transform"><Icon name="external" className="w-5 h-5" /></span>
-                        </a>
-                      ))}
-                    </div>
-                 </div>
-               )}
+               <AnswerSources cited={aiTermExplanation.cited} web={aiTermExplanation.sources} />
             </div>
           )}
 
@@ -545,18 +535,7 @@ export const ParentingTips: React.FC<ParentingTipsProps> = ({ preselectedChallen
                    })}
                 </div>
                 
-                {advice.sources.length > 0 && (
-                  <div className="pt-10 mt-16 border-t border-ink-100 space-y-4 relative z-10">
-                    <p className="text-xs font-black text-amber-700 uppercase tracking-widest">Guidelines</p>
-                    <div className="flex flex-wrap gap-3">
-                      {advice.sources.map((s: any, i: number) => (
-                        <a key={i} href={s.web?.uri} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-ink-600 hover:text-amber-700 bg-white px-5 py-2.5 rounded-2xl border-2 border-ink-100 transition-all flex items-center gap-2 shadow-xs group">
-                          {s.web?.title || 'Health Resource'} <span className="text-xs transition-transform group-hover:translate-x-1"><Icon name="external" className="w-5 h-5" /></span>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <AnswerSources cited={advice.cited} web={advice.sources} />
 
                 <div className="mt-12 pt-8 border-t border-ink-50 opacity-40">
                    <p className="text-xs font-black text-ink-600 uppercase tracking-widest text-center">

@@ -5,6 +5,7 @@ import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { SearchFilterBar } from './SearchFilterBar';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
+import { VoiceLog } from './VoiceLog';
 
 const units: Record<string, string> = {
   Fluid: 'ml',
@@ -164,7 +165,8 @@ export const AcuteTracker: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-1 gap-10">
-        <div className="max-w-xl mx-auto w-full">
+        <div className="max-w-xl mx-auto w-full space-y-6">
+          <VoiceLog />
           <div className="bg-white p-5 sm:p-10 rounded-[2.5rem] sm:rounded-[4rem] border border-ink-100 shadow-2xl space-y-10 sticky top-8">
             <div role="group" aria-label="Type of entry" className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-ink-50 p-2 rounded-3xl border border-ink-200 shadow-inner">
                {['Fluid', 'Temperature', 'Output', 'Medication'].map((t) => (

@@ -3,6 +3,7 @@ import React from 'react';
 import { AI_ENABLED } from '../config/features';
 import { PasscodeSettings } from './PasscodeSettings';
 import { BackupRestore } from './BackupRestore';
+import { FamilyShare } from './FamilyShare';
 import { AiConsentSettings } from './AiConsent';
 import { Icon } from './Icon';
 
@@ -83,6 +84,8 @@ export const EthicsSafety: React.FC = () => {
       <PasscodeSettings />
 
       <BackupRestore />
+
+      <FamilyShare />
 
       <AiConsentSettings />
 

@@ -69,6 +69,15 @@ export const PrivacyPolicy: React.FC = () => (
         ),
       },
       {
+        heading: 'Sharing with family',
+        body: (
+          <p>
+            You can save one child's records as a share file for another parent or carer. It is locked with a password you set, like a backup,
+            and it is not sent to us. Only share it with people who should see your child's records, and tell them the password separately.
+          </p>
+        ),
+      },
+      {
         heading: 'AI features',
         body: (
           <>
@@ -82,9 +91,10 @@ export const PrivacyPolicy: React.FC = () => (
                 needed for that request is sent, for example what you typed or a photo of a letter you chose to upload.
               </li>
               <li>
-                <strong>Anthropic (Claude)</strong> for premium features, such as a handover or GP letter summary and in-depth parenting guidance. Only a
+                <strong>Anthropic (Claude)</strong> for premium features, such as a handover or GP letter summary, in-depth parenting guidance and turning what you said into sick day log entries. Only a
                 de-identified summary is sent: no name, date of birth, contact details, care-team or family names, photos or letters. Names already in your
-                records, email addresses and phone numbers are removed from free text, but please leave other names out of what you type.
+                records, email addresses and phone numbers are removed from free text, but please leave other names out of what you type or say. For logging by
+                voice, your phone keyboard turns your speech into text on your phone; only that text is sent, never a recording.
               </li>
             </ul>
             <p>

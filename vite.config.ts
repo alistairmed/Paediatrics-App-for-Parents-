@@ -4,7 +4,8 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Server-only settings api/ai.ts reads. Never VITE_-prefixed, so never in the browser bundle.
-const SERVER_ENV = ['GEMINI_API_KEY', 'API_KEY', 'ENABLE_AI', 'ANTHROPIC_API_KEY', 'PREMIUM_ENABLED', 'ENTITLEMENT_SECRET'];
+const SERVER_ENV = ['GEMINI_API_KEY', 'API_KEY', 'ENABLE_AI', 'ANTHROPIC_API_KEY', 'PREMIUM_ENABLED', 'ENTITLEMENT_SECRET',
+  'KV_REST_API_URL', 'KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'];
 
 /**
  * Serves api/ai.ts during `npm run dev`, mirroring the Vercel function, so
