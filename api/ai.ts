@@ -162,7 +162,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (imageChars > 0 || parts.some(p => !p.text)) {
         return res.status(400).json({ error: 'Premium features accept text only.' });
       }
-      const used = await usageStore().increment(monthlyKey(check.claims.jti), MONTH_TTL_SECONDS);
+      let used: number;
+      try {
+        used = await usageStore().increment(monthlyKey(check.claims.jti), MONTH_TTL_SECONDS);
+      } catch (err) {
+        // Fail closed: a request we can't count could run past the cap.
+        console.error('[api/ai] Usage store error:', err instanceof Error ? err.message : err);
+        return res.status(503).json({ error: UNAVAILABLE });
+      }
       if (used > check.claims.cap) {
         return res.status(429).json({ error: "This access code has used this month's premium requests." });
       }

@@ -275,6 +275,12 @@ describe('/api/ai', () => {
       expect(claudeCreate).toHaveBeenCalledTimes(2);
       expect((await premium()).status).toBe(200); // another token has its own count
     });
+
+    test('Refuses a premium request when the shared usage store fails, without calling Claude', async () => {
+      setUsageStore({ increment: async () => { throw new Error('store down'); } });
+      expect((await premium()).status).toBe(503);
+      expect(claudeCreate).not.toHaveBeenCalled();
+    });
   });
 
   describe('native apps (Capacitor)', () => {
