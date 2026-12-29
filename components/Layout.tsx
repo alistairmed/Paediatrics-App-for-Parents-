@@ -7,6 +7,7 @@ import { useChildProfile } from '../context/ChildProfileContext';
 import { ChildSwitcher } from './ChildSwitcher';
 import { Logo } from './Logo';
 import { Icon, IconName } from './Icon';
+import { MOMENTS_ENABLED } from '../config/features';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -56,6 +57,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
         { id: 'vaccines', label: 'Vaccines', icon: 'syringe' as IconName },
         { id: 'redbook', label: 'Red Book', icon: 'book' as IconName },
         { id: 'milestones', label: 'Milestones', icon: 'star' as IconName },
+        // Prototype keepsake album: only in builds with VITE_ENABLE_MOMENTS=true.
+        ...(MOMENTS_ENABLED ? [{ id: 'moments' as ViewType, label: 'Moments', icon: 'camera' as IconName }] : []),
         { id: 'developmental', label: 'Developmental History', icon: 'footprints' as IconName },
         { id: 'screening', label: 'Conversation Starters', icon: 'chat' as IconName },
       ]
