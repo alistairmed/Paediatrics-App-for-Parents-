@@ -69,6 +69,15 @@ export const PrivacyPolicy: React.FC = () => (
         ),
       },
       {
+        heading: 'Sharing with family',
+        body: (
+          <p>
+            You can save one child's records as a share file for another parent or carer. It is locked with a password you set, like a backup,
+            and it is not sent to us. Only share it with people who should see your child's records, and tell them the password separately.
+          </p>
+        ),
+      },
+      {
         heading: 'AI features',
         body: (
           <>

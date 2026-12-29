@@ -13,7 +13,7 @@ import { VACCINE_REMINDERS_KEY } from '../services/vaccineNotifications';
 // backups unreadable and hide existing users' records.
 export const BACKUP_FORMAT = 'pedipulse-backup';
 export const MIN_BACKUP_PASSWORD = 8;
-const RECORD_PREFIX = 'pedipulse_';
+export const RECORD_PREFIX = 'pedipulse_';
 /**
  * Settings that belong to this device and this person's choices: the
  * passcode lock, AI consent and usage, the premium access code and phone
@@ -21,11 +21,11 @@ const RECORD_PREFIX = 'pedipulse_';
  * never backed up, and never restored, so a backup file can't lock a parent
  * out or switch on AI sharing.
  */
-const DEVICE_ONLY = [LOCK_META_KEY, AI_CONSENT_KEY, AI_USAGE_KEY, PREMIUM_CODE_KEY, VACCINE_REMINDERS_KEY];
+export const DEVICE_ONLY = [LOCK_META_KEY, AI_CONSENT_KEY, AI_USAGE_KEY, PREMIUM_CODE_KEY, VACCINE_REMINDERS_KEY];
 /** Largest backup file accepted (a year of busy records is well under 1 MB). */
 export const MAX_BACKUP_BYTES = 25 * 1024 * 1024;
 /** Key-derivation rounds accepted from a file: enough headroom, but a crafted file can't freeze the browser. */
-const MAX_ITERATIONS = 5_000_000;
+export const MAX_ITERATIONS = 5_000_000;
 
 interface BackupFile {
   format: typeof BACKUP_FORMAT;
