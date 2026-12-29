@@ -257,6 +257,7 @@ export interface MedicalHistory {
   growthRecords?: GrowthRecord[];
   vaccinations?: Vaccination[];
   milestones?: Milestone[];
+  healthChecks?: HealthCheck[];
   conditions?: Condition[];
   investigations?: Investigation[];
 }

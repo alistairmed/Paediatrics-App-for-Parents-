@@ -34,7 +34,7 @@ export const PrivacyPolicy: React.FC = () => (
               <li>The iPhone and Android apps keep your records out of iCloud, computer and Google backups, so they stay on this phone. Use an encrypted backup file to move them.</li>
               <li>If you clear this browser's data, uninstall the app or lose the device, your records are deleted unless you have made a backup.</li>
               <li>Anyone who can use this device may be able to open the app. Turn on the passcode lock to protect your records.</li>
-              <li>Vaccine reminders in the apps are optional notifications scheduled on the phone itself. Nothing is sent to us, and they don't include your child's name.</li>
+              <li>Vaccine and health check reminders in the apps are optional notifications scheduled on the phone itself. Nothing is sent to us, and they don't include your child's name.</li>
             </ul>
           </>
         ),

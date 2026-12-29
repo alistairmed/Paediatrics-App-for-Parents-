@@ -2,6 +2,7 @@ import { deriveKey, encryptString, decryptString, randomSalt, PBKDF2_ITERATIONS 
 import { readItem, writeItem, LOCK_META_KEY } from './vault';
 import { AI_CONSENT_KEY, AI_USAGE_KEY, PREMIUM_CODE_KEY } from '../services/aiGuard';
 import { VACCINE_REMINDERS_KEY } from '../services/vaccineNotifications';
+import { CHECK_REMINDERS_KEY } from '../services/checkNotifications';
 
 /**
  * Password-protected backup of every Paeds Pouch record on this device.
@@ -21,7 +22,7 @@ export const RECORD_PREFIX = 'pedipulse_';
  * never backed up, and never restored, so a backup file can't lock a parent
  * out or switch on AI sharing.
  */
-export const DEVICE_ONLY = [LOCK_META_KEY, AI_CONSENT_KEY, AI_USAGE_KEY, PREMIUM_CODE_KEY, VACCINE_REMINDERS_KEY];
+export const DEVICE_ONLY = [LOCK_META_KEY, AI_CONSENT_KEY, AI_USAGE_KEY, PREMIUM_CODE_KEY, VACCINE_REMINDERS_KEY, CHECK_REMINDERS_KEY];
 /** Largest backup file accepted (a year of busy records is well under 1 MB). */
 export const MAX_BACKUP_BYTES = 25 * 1024 * 1024;
 /** Key-derivation rounds accepted from a file: enough headroom, but a crafted file can't freeze the browser. */
