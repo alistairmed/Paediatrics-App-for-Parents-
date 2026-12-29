@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import { STORAGE_ERROR_EVENT } from '../hooks/useLocalStorage';
+import { Icon, IconName } from '../components/Icon';
 
 export type ToastTone = 'success' | 'error' | 'info';
 
@@ -17,10 +18,10 @@ const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 const TOAST_DURATION_MS = 4000;
 
-const toneStyles: Record<ToastTone, { box: string; icon: string }> = {
-  success: { box: 'bg-emerald-700 text-white', icon: '✓' },
-  error: { box: 'bg-terracotta-700 text-white', icon: '⚠️' },
-  info: { box: 'bg-ink-900 text-white', icon: 'ℹ️' },
+const toneStyles: Record<ToastTone, { box: string; icon: IconName }> = {
+  success: { box: 'bg-emerald-700 text-white', icon: 'check' },
+  error: { box: 'bg-terracotta-700 text-white', icon: 'alert' },
+  info: { box: 'bg-ink-900 text-white', icon: 'chat' },
 };
 
 /**
@@ -69,14 +70,14 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             role={toast.tone === 'error' ? 'alert' : 'status'}
             className={`pointer-events-auto flex items-start gap-3 px-5 py-4 rounded-2xl shadow-2xl font-bold text-sm leading-snug ${toneStyles[toast.tone].box}`}
           >
-            <span aria-hidden="true">{toneStyles[toast.tone].icon}</span>
+            <Icon name={toneStyles[toast.tone].icon} className="w-5 h-5 mt-px" />
             <p className="flex-1">{toast.message}</p>
             <button
               onClick={() => dismiss(toast.id)}
               aria-label="Dismiss notification"
-              className="shrink-0 -my-1 -mr-1 w-8 h-8 rounded-full hover:bg-white/20 font-black"
+              className="shrink-0 -my-2 -mr-2 w-11 h-11 rounded-full hover:bg-white/20 flex items-center justify-center"
             >
-              ×
+              <Icon name="close" className="w-5 h-5" />
             </button>
           </div>
         ))}

@@ -6,6 +6,7 @@ import { useEnvironment } from '../context/EnvironmentContext';
 import { useChildProfile } from '../context/ChildProfileContext';
 import { ChildSwitcher } from './ChildSwitcher';
 import { Logo } from './Logo';
+import { Icon, IconName } from './Icon';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -24,11 +25,11 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
       color: 'text-terracotta-700',
       bgColor: 'bg-terracotta-50',
       items: [
-        { id: 'symptoms', label: 'When to Get Help', icon: '🩺', highContrast: true },
-        { id: 'sickday', label: 'Sick Day Plan', icon: '🚨', highContrast: true },
-        { id: 'dosage', label: 'Medicines', icon: '💊' },
-        { id: 'acutelogs', label: 'Sick Day Log', icon: '📈' },
-        { id: 'appointments', label: 'Appointments', icon: '🗓️' },
+        { id: 'symptoms', label: 'When to Get Help', icon: 'help' as IconName, highContrast: true },
+        { id: 'sickday', label: 'Sick Day Plan', icon: 'alert' as IconName, highContrast: true },
+        { id: 'dosage', label: 'Medicines', icon: 'pill' as IconName },
+        { id: 'acutelogs', label: 'Sick Day Log', icon: 'chart' as IconName },
+        { id: 'appointments', label: 'Appointments', icon: 'calendar' as IconName },
       ]
     },
     {
@@ -36,14 +37,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
       color: 'text-terracotta-700',
       bgColor: 'bg-terracotta-50',
       items: [
-        { id: 'profile', label: 'Health Overview', icon: '🏥' },
-        { id: 'history', label: 'Medical History', icon: '📜' },
-        { id: 'familyhistory', label: 'Family History', icon: '🧬' },
-        { id: 'devices', label: 'Medical Equipment', icon: '⚙️' },
-        { id: 'diagnostics', label: 'Test Results', icon: '🧪' },
-        { id: 'reports', label: 'Letters', icon: '✉️' },
-        { id: 'summary', label: 'Summary for Doctor', icon: '🖨️' },
-        { id: 'handover', label: 'Handover Summary', icon: '📄' },
+        { id: 'profile', label: 'Health Overview', icon: 'overview' as IconName },
+        { id: 'history', label: 'Medical History', icon: 'clock' as IconName },
+        { id: 'familyhistory', label: 'Family History', icon: 'family' as IconName },
+        { id: 'devices', label: 'Medical Equipment', icon: 'monitor' as IconName },
+        { id: 'diagnostics', label: 'Test Results', icon: 'flask' as IconName },
+        { id: 'reports', label: 'Letters', icon: 'mail' as IconName },
+        { id: 'summary', label: 'Summary for Doctor', icon: 'printer' as IconName },
+        { id: 'handover', label: 'Handover Summary', icon: 'file' as IconName },
       ]
     },
     {
@@ -51,12 +52,12 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
       color: 'text-sky-700',
       bgColor: 'bg-sky-50',
       items: [
-        { id: 'growth', label: 'Growth Charts', icon: '📏' },
-        { id: 'vaccines', label: 'Vaccines', icon: '💉' },
-        { id: 'redbook', label: 'Red Book', icon: '📕' },
-        { id: 'milestones', label: 'Milestones', icon: '✨' },
-        { id: 'developmental', label: 'Developmental History', icon: '👣' },
-        { id: 'screening', label: 'Conversation Starters', icon: '💬' },
+        { id: 'growth', label: 'Growth Charts', icon: 'ruler' as IconName },
+        { id: 'vaccines', label: 'Vaccines', icon: 'syringe' as IconName },
+        { id: 'redbook', label: 'Red Book', icon: 'book' as IconName },
+        { id: 'milestones', label: 'Milestones', icon: 'star' as IconName },
+        { id: 'developmental', label: 'Developmental History', icon: 'footprints' as IconName },
+        { id: 'screening', label: 'Conversation Starters', icon: 'chat' as IconName },
       ]
     },
     {
@@ -64,9 +65,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
       color: 'text-amber-800',
       bgColor: 'bg-amber-50',
       items: [
-        { id: 'parenting', label: 'Parenting Hub', icon: '🌻' },
-        { id: 'bonding', label: 'Bonding Journal', icon: '🫂' },
-        { id: 'stories', label: 'Calm Stories', icon: '🌙' },
+        { id: 'parenting', label: 'Parenting Hub', icon: 'sun' as IconName },
+        { id: 'bonding', label: 'Bonding Journal', icon: 'heart' as IconName },
+        { id: 'stories', label: 'Calm Stories', icon: 'moon' as IconName },
       ]
     },
     {
@@ -74,18 +75,18 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
       color: 'text-ink-700',
       bgColor: 'bg-ink-100',
       items: [
-        { id: 'setup', label: 'Children', icon: '👶' },
-        { id: 'ethics', label: 'Privacy, Backup & Lock', icon: '🛡️' },
-        { id: 'governance', label: 'Activity Log', icon: '🗂️' },
+        { id: 'setup', label: 'Children', icon: 'child' as IconName },
+        { id: 'ethics', label: 'Privacy, Backup & Lock', icon: 'shield' as IconName },
+        { id: 'governance', label: 'Activity Log', icon: 'folder' as IconName },
       ]
     }
   ];
 
-  const bottomNavItems: { id: ViewType; label: string; icon: string }[] = [
-    { id: 'dashboard', label: 'Home', icon: '🏠' },
-    { id: 'symptoms', label: 'Get Help', icon: '🩺' },
-    { id: 'sickday', label: 'Sick Plan', icon: '🚨' },
-    { id: 'dosage', label: 'Medicines', icon: '💊' },
+  const bottomNavItems: { id: ViewType; label: string; icon: IconName }[] = [
+    { id: 'dashboard', label: 'Home', icon: 'home' as IconName },
+    { id: 'symptoms', label: 'Get Help', icon: 'help' as IconName },
+    { id: 'sickday', label: 'Sick Plan', icon: 'alert' as IconName },
+    { id: 'dosage', label: 'Medicines', icon: 'pill' as IconName },
   ];
 
   const screenTitles: Partial<Record<ViewType, string>> = {
@@ -158,7 +159,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
                         : 'text-ink-700 hover:bg-ink-50 border-transparent'
                     }`}
                   >
-                    <span aria-hidden="true" className={`text-xl ${item.highContrast ? 'filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]' : ''}`}>{item.icon}</span>
+                    <Icon name={item.icon} className={`w-5 h-5 ${item.highContrast && activeView !== item.id ? 'text-terracotta-700' : ''}`} />
                     <span className="whitespace-nowrap text-xs font-black tracking-tight">{item.label}</span>
                   </button>
                 ))}
@@ -187,14 +188,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
             <span className="block text-lg font-black text-ink-800 tracking-tight truncate">{currentTitle}</span>
           </span>
         </button>
-        <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open menu" className="w-12 h-12 shrink-0 flex items-center justify-center bg-ink-50 rounded-2xl text-ink-700 border border-ink-200 text-2xl">☰</button>
+        <button onClick={() => setIsMobileMenuOpen(true)} aria-label="Open menu" className="w-12 h-12 shrink-0 flex items-center justify-center bg-ink-50 rounded-2xl text-ink-700 border border-ink-200"><Icon name="menu" /></button>
       </header>
 
       {isMobileMenuOpen && (
         <div role="dialog" aria-modal="true" aria-label="All sections" className="md:hidden fixed inset-0 z-60 bg-ink-50 overflow-y-auto overscroll-contain">
           <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-white border-b border-ink-200">
             <h2 className="text-lg font-black text-ink-800">All sections</h2>
-            <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="w-12 h-12 rounded-2xl bg-ink-100 flex items-center justify-center font-black text-2xl text-ink-700">×</button>
+            <button onClick={() => setIsMobileMenuOpen(false)} aria-label="Close menu" className="w-12 h-12 rounded-2xl bg-ink-100 flex items-center justify-center text-ink-700"><Icon name="close" /></button>
           </div>
           <div className="px-4 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] space-y-6">
             <ChildSwitcher onNavigate={() => setIsMobileMenuOpen(false)} />
@@ -211,7 +212,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
                         activeView === item.id ? `${group.bgColor} ${group.color} border-current` : 'bg-white border-ink-200 text-ink-700 active:bg-ink-100'
                       }`}
                     >
-                      <span aria-hidden="true" className="text-2xl shrink-0">{item.icon}</span>
+                      <Icon name={item.icon} className={`w-6 h-6 ${activeView === item.id ? '' : 'text-terracotta-700'}`} />
                       <span className="text-sm font-black leading-tight">{item.label}</span>
                     </button>
                   ))}
@@ -245,7 +246,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
                 aria-current={isActive ? 'page' : undefined}
                 className={`min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors ${isActive ? 'bg-terracotta-50 text-terracotta-700' : 'text-ink-600 active:bg-ink-100'}`}
               >
-                <span aria-hidden="true" className="text-2xl leading-none">{item.icon}</span>
+                <Icon name={item.icon} className="w-6 h-6" />
                 <span className="text-xs font-black">{item.label}</span>
               </button>
             );
@@ -255,7 +256,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, activeView, onNavigate
             aria-label="More sections"
             className={`min-h-[56px] flex flex-col items-center justify-center gap-0.5 rounded-2xl transition-colors ${isMobileMenuOpen || !isOnBottomTab ? 'bg-terracotta-50 text-terracotta-700' : 'text-ink-600 active:bg-ink-100'}`}
           >
-            <span className="text-2xl leading-none">☰</span>
+            <Icon name="menu" className="w-6 h-6" />
             <span className="text-xs font-black">More</span>
           </button>
         </div>
