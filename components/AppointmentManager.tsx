@@ -4,6 +4,7 @@ import { prepareAppointmentQuestions, AiError } from '../services/ai';
 import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { useGovernance } from '../context/GovernanceContext';
 import { AI_ENABLED } from '../config/features';
+import { Icon } from './Icon';
 
 export const AppointmentManager: React.FC = () => {
   const { history, updateHistory, addAppointment } = useMedicalHistory();
@@ -99,7 +100,7 @@ export const AppointmentManager: React.FC = () => {
 
       <section className="bg-white p-5 sm:p-10 rounded-[2.5rem] sm:rounded-[3rem] border border-ink-100 shadow-xl space-y-6 sm:space-y-8">
         <div className="flex items-center gap-3">
-           <div className="w-10 h-10 bg-terracotta-50 rounded-xl flex items-center justify-center text-xl shrink-0">🗓️</div>
+           <div className="w-10 h-10 bg-terracotta-50 rounded-xl flex items-center justify-center text-xl shrink-0"><Icon name="calendar" className="w-6 h-6" /></div>
            <h4 className="font-black text-ink-800 uppercase tracking-widest text-xs">Schedule Specialist Visit</h4>
         </div>
         
@@ -140,7 +141,7 @@ export const AppointmentManager: React.FC = () => {
         <div className="grid grid-cols-1 gap-6">
           {history.appointments.length === 0 ? (
             <div className="bg-ink-50 border-4 border-dashed border-ink-200 rounded-[3rem] p-20 text-center space-y-4">
-               <span className="text-6xl block">🗓️</span>
+               <span className="text-6xl block"><Icon name="calendar" className="w-14 h-14" /></span>
                <p className="text-ink-600 font-black uppercase text-sm tracking-widest">No appointments scheduled</p>
             </div>
           ) : (
@@ -158,7 +159,7 @@ export const AppointmentManager: React.FC = () => {
                           {apt.status === 'Completed' && <span className="text-xs font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-sm">✓ Completed</span>}
                        </div>
                        <p className="text-terracotta-600 font-bold">{apt.provider}</p>
-                       <p className="text-ink-600 text-xs font-medium flex items-center gap-2 mt-1">📍 {apt.location} • 🕒 {new Date(apt.dateTime).toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' })}</p>
+                       <p className="text-ink-600 text-xs font-medium flex items-center gap-2 mt-1"><Icon name="mapPin" className="w-4 h-4 inline-block align-[-0.125em]" /> {apt.location} • <Icon name="clock" className="w-4 h-4 inline-block align-[-0.125em]" /> {new Date(apt.dateTime).toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' })}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2 self-start justify-end">
@@ -173,7 +174,7 @@ export const AppointmentManager: React.FC = () => {
                             <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                             Analyzing Alerts...
                           </>
-                        ) : 'AI Prep ✨'}
+                        ) : <>AI Prep <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /></>}
                       </button>
                     )}
                   </div>
@@ -181,7 +182,7 @@ export const AppointmentManager: React.FC = () => {
 
                 {prepErrors[apt.id] && (
                   <div className="bg-terracotta-50 border-2 border-terracotta-200 rounded-2xl p-6 space-y-3">
-                    <p className="font-black text-terracotta-800 text-sm">⚠️ {prepErrors[apt.id]}</p>
+                    <p className="font-black text-terracotta-800 text-sm"><Icon name="alert" className="w-4 h-4 inline-block align-[-0.125em]" /> {prepErrors[apt.id]}</p>
                     <div className="flex gap-3">
                       <button 
                         onClick={() => handleAIPrep(apt)} 
@@ -205,7 +206,7 @@ export const AppointmentManager: React.FC = () => {
                       onClick={() => setManualPrepId(manualPrepId === apt.id ? null : apt.id)}
                       className="text-xs font-black text-terracotta-600 uppercase tracking-widest hover:underline"
                     >
-                      ✏️ {manualPrepId === apt.id ? 'Hide Manual Notes' : 'Add Custom Questions Manually'}
+                      <Icon name="pencil" className="w-4 h-4 inline-block align-[-0.125em]" /> {manualPrepId === apt.id ? 'Hide Manual Notes' : 'Add Custom Questions Manually'}
                     </button>
                     {manualPrepId === apt.id && (
                       <div className="mt-3 space-y-2">

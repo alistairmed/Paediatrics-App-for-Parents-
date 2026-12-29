@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Icon } from './Icon';
 
 export interface SearchFilterBarProps {
   searchQuery: string;
@@ -79,7 +80,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
       <div className="flex flex-col sm:flex-row gap-3 items-center">
         {/* Keyword Search Input */}
         <div className="relative flex-1 w-full">
-          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg"><Icon name="search" className="w-5 h-5" /></span>
           <input
             type="text"
             value={searchQuery}

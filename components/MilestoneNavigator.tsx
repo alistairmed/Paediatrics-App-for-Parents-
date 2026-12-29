@@ -3,6 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { Milestone } from '../types';
 import { useMedicalHistory } from '../context/MedicalHistoryContext';
 import { RCH_FACT_SHEETS } from '../clinical/factSheets';
+import { Icon, type IconName } from './Icon';
 
 /** Items about losing skills a child already had: these get their own, firmer line. */
 export const REGRESSION_IDS = new Set(['loss-skills']);
@@ -144,11 +145,11 @@ export const MilestoneNavigator: React.FC = () => {
   const milestones = history.milestones || [];
   const ageGroups = ['6-8 Weeks', '4 Months', '6 Months', '9 Months', '12 Months', '18 Months', '2 Years', '3 Years', '4 Years', '5 Years', '6 Years', 'All Ages'];
   const domains = [
-    { name: 'All', icon: '🌟' },
-    { name: 'Motor', icon: '🏃' },
-    { name: 'Cognitive', icon: '🧠' },
-    { name: 'Social', icon: '🫂' },
-    { name: 'Language', icon: '💬' }
+    { name: 'All', icon: 'star' },
+    { name: 'Motor', icon: 'footprints' },
+    { name: 'Cognitive', icon: 'lightbulb' },
+    { name: 'Social', icon: 'family' },
+    { name: 'Language', icon: 'chat' }
   ];
 
   const completionStats = useMemo(() => {
@@ -214,7 +215,7 @@ export const MilestoneNavigator: React.FC = () => {
     };
     return (
       <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border shadow-xs flex items-center gap-1.5 ${colors[category] || 'bg-ink-50 text-ink-500 border-ink-100'}`}>
-        <span>{domain?.icon}</span>
+        {domain && <Icon name={domain.icon as IconName} className="w-4 h-4" />}
         {category}
       </span>
     );
@@ -226,7 +227,7 @@ export const MilestoneNavigator: React.FC = () => {
       <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur-xl border-b border-ink-100 px-4 py-4 -mx-4 md:static md:bg-transparent md:border-none md:p-0 md:m-0">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-3">
-             <div className="w-10 h-10 bg-sky-700 rounded-xl flex items-center justify-center text-xl shadow-lg -rotate-3">✨</div>
+             <div className="w-10 h-10 bg-sky-700 rounded-xl flex items-center justify-center text-xl shadow-lg -rotate-3"><Icon name="sparkle" className="w-6 h-6" /></div>
              <h2 className="text-2xl font-black text-ink-800 tracking-tighter">Mile<span className="text-sky-700">stones</span></h2>
           </div>
           <button aria-label={showAddCustom ? 'Cancel adding a milestone' : 'Add a milestone'} 
@@ -234,7 +235,7 @@ export const MilestoneNavigator: React.FC = () => {
             className="bg-sky-50 text-sky-700 p-2.5 rounded-xl border border-sky-100 shadow-xs active:scale-95 transition-all"
             title="Add Observation"
           >
-            {showAddCustom ? <span className="text-sm font-black">Cancel</span> : <span className="text-xl">➕</span>}
+            {showAddCustom ? <span className="text-sm font-black">Cancel</span> : <span className="text-xl"><Icon name="plus" className="w-6 h-6" /></span>}
           </button>
         </div>
       </header>
@@ -242,7 +243,7 @@ export const MilestoneNavigator: React.FC = () => {
       {/* Quick Source Link */}
       <div className="px-4 flex flex-wrap items-center gap-2">
         <p className="text-ink-700 text-sm font-bold">A guide to typical development. Every child develops at their own pace.</p>
-        <a href={RCH_FACT_SHEETS.all.url} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-sky-700 bg-sky-50 px-2 py-0.5 rounded-sm uppercase tracking-widest border border-sky-100">RCH Kids Health Info ↗</a>
+        <a href={RCH_FACT_SHEETS.all.url} target="_blank" rel="noopener noreferrer" className="text-xs font-black text-sky-700 bg-sky-50 px-2 py-0.5 rounded-sm uppercase tracking-widest border border-sky-100">RCH Kids Health Info <Icon name="external" className="w-4 h-4 inline-block align-[-0.125em]" /></a>
       </div>
 
       {/* Floating Entry Panel */}
@@ -272,7 +273,7 @@ export const MilestoneNavigator: React.FC = () => {
                   <option>Cognitive</option>
                 </select>
               </div>
-              <button onClick={handleAddCustom} className="w-full py-4 bg-sky-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl">Synchronize ✨</button>
+              <button onClick={handleAddCustom} className="w-full py-4 bg-sky-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl">Synchronize <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /></button>
            </div>
         </div>
       )}
@@ -321,7 +322,7 @@ export const MilestoneNavigator: React.FC = () => {
                 onClick={() => setSelectedDomain(d.name as any)}
                 className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap border-2 flex items-center gap-2 ${selectedDomain === d.name ? 'bg-sky-50 border-sky-200 text-sky-700' : 'bg-white border-ink-50 text-ink-600'}`}
               >
-                <span>{d.icon}</span>
+                <Icon name={d.icon as IconName} className="w-4 h-4" />
                 {d.name}
               </button>
             ))}
@@ -403,7 +404,7 @@ export const MilestoneNavigator: React.FC = () => {
           );
         }) : (
           <div className="col-span-full py-24 flex flex-col items-center justify-center bg-ink-50/50 border-2 border-dashed border-ink-200 rounded-[2.5rem] text-center">
-            <span className="text-6xl mb-6 grayscale">🌱</span>
+            <span className="text-6xl mb-6 grayscale"><Icon name="sprout" className="w-14 h-14" /></span>
             <div className="max-w-xs space-y-1">
                 <p className="font-black text-sm uppercase tracking-widest text-ink-500">No matching markers</p>
                 <p className="text-xs text-ink-600 font-bold">Try a different domain filter.</p>
@@ -417,7 +418,7 @@ export const MilestoneNavigator: React.FC = () => {
         <div className="bg-ink-900 p-8 rounded-[3rem] text-white flex flex-col gap-6 shadow-xl relative overflow-hidden border-b-12 border-ink-950">
           <div className="absolute top-0 right-0 -mr-10 -mt-10 w-48 h-48 bg-terracotta-600 rounded-full opacity-10 blur-3xl"></div>
           <div className="flex items-center gap-4 relative z-10">
-            <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-3xl shrink-0 border border-white/10 shadow-inner">📜</div>
+            <div className="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center text-3xl shrink-0 border border-white/10 shadow-inner"><Icon name="file" className="w-8 h-8" /></div>
             <h4 className="text-xl font-black uppercase tracking-tighter text-terracotta-100 leading-none">About milestones</h4>
           </div>
           <p className="text-terracotta-50 text-sm font-medium leading-relaxed relative z-10">

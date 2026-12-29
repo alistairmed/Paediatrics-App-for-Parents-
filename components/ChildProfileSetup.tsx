@@ -3,6 +3,7 @@ import { useChildProfile } from '../context/ChildProfileContext';
 import { useNavigation } from '../context/NavigationContext';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
+import { Icon } from './Icon';
 
 /** Add a child, or edit / remove the active child's profile. */
 export const ChildProfileSetup: React.FC = () => {
@@ -78,7 +79,7 @@ const ChildProfileForm: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-8 pb-28">
       <header className="text-center space-y-3">
-        <div className="w-20 h-20 bg-terracotta-600 text-white rounded-4xl flex items-center justify-center text-4xl mx-auto shadow-xl" aria-hidden="true">👶</div>
+        <div className="w-20 h-20 bg-terracotta-600 text-white rounded-4xl flex items-center justify-center text-4xl mx-auto shadow-xl" aria-hidden="true"><Icon name="child" className="w-10 h-10" /></div>
         <h2 className="text-3xl font-black text-ink-800 tracking-tight">
           {editing ? `Edit ${editing.name}'s profile` : isFirstChild ? 'Add your child' : 'Add another child'}
         </h2>

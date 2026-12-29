@@ -1,5 +1,6 @@
 import React from 'react';
 import { FactSheet, HELPLINES } from '../clinical/factSheets';
+import { Icon } from './Icon';
 
 export const FactSheetLinks: React.FC<{ sheets: FactSheet[]; heading?: string }> = ({ sheets, heading = 'Trusted information' }) => (
   <section className="space-y-3">
@@ -13,7 +14,7 @@ export const FactSheetLinks: React.FC<{ sheets: FactSheet[]; heading?: string }>
             rel="noopener noreferrer"
             className="block h-full bg-white border-2 border-ink-200 hover:border-terracotta-400 rounded-2xl p-5 transition-colors"
           >
-            <span className="block font-black text-ink-800">{sheet.title} <span aria-hidden="true">↗</span></span>
+            <span className="block font-black text-ink-800">{sheet.title} <span aria-hidden="true"><Icon name="external" className="w-5 h-5" /></span></span>
             <span className="block text-sm font-medium text-ink-600 mt-1">{sheet.summary}</span>
             <span className="sr-only">(opens the Royal Children's Hospital website in a new tab)</span>
           </a>

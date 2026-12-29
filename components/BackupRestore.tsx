@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { createBackup, readBackup, restoreRecords, backupFileName, BackupError, MIN_BACKUP_PASSWORD, MAX_BACKUP_BYTES } from '../utils/backup';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
+import { Icon } from './Icon';
 
 /** Export an encrypted backup file, or restore one (replaces this device's records). */
 export const BackupRestore: React.FC = () => {
@@ -68,7 +69,7 @@ export const BackupRestore: React.FC = () => {
   return (
     <section className="bg-white p-6 sm:p-10 rounded-4xl sm:rounded-[3rem] border border-ink-100 shadow-xl space-y-6">
       <div className="flex items-center gap-3">
-        <span className="text-2xl" aria-hidden="true">💾</span>
+        <span className="text-2xl" aria-hidden="true"><Icon name="download" className="w-7 h-7" /></span>
         <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Backup & Restore</h3>
       </div>
       <p className="text-sm font-medium text-ink-600 leading-relaxed">

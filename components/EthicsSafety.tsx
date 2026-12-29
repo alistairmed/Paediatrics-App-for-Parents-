@@ -4,6 +4,7 @@ import { AI_ENABLED } from '../config/features';
 import { PasscodeSettings } from './PasscodeSettings';
 import { BackupRestore } from './BackupRestore';
 import { AiConsentSettings } from './AiConsent';
+import { Icon } from './Icon';
 
 export const EthicsSafety: React.FC = () => {
   return (
@@ -17,7 +18,7 @@ export const EthicsSafety: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <section className="bg-white p-10 rounded-[3rem] border border-ink-100 shadow-xl space-y-4">
-          <div className="w-12 h-12 bg-terracotta-50 text-terracotta-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🎯</div>
+          <div className="w-12 h-12 bg-terracotta-50 text-terracotta-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner"><Icon name="target" className="w-7 h-7" /></div>
           <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Intended Purpose</h3>
           <p className="text-ink-600 text-sm font-medium leading-relaxed">
             Paeds Pouch is a <strong>record-keeping and general health information tool</strong> for parents and carers. It helps you keep your child's health records in one place and find trusted general information.
@@ -27,7 +28,7 @@ export const EthicsSafety: React.FC = () => {
         </section>
 
         <section className="bg-white p-10 rounded-[3rem] border border-ink-100 shadow-xl space-y-4">
-          <div className="w-12 h-12 bg-terracotta-50 text-terracotta-700 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🛡️</div>
+          <div className="w-12 h-12 bg-terracotta-50 text-terracotta-700 rounded-2xl flex items-center justify-center text-2xl shadow-inner"><Icon name="shield" className="w-7 h-7" /></div>
           <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Safety</h3>
           <p className="text-ink-600 text-sm font-medium leading-relaxed">
             Paeds Pouch <strong>doesn't calculate doses, assess symptoms or score checklists</strong>. "When to Get Help" links to the Royal Children's Hospital fact sheets and lists 000, healthdirect and the Poisons Information Centre.
@@ -37,7 +38,7 @@ export const EthicsSafety: React.FC = () => {
         </section>
 
         <section className="bg-white p-10 rounded-[3rem] border border-ink-100 shadow-xl space-y-4">
-          <div className="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🌍</div>
+          <div className="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl shadow-inner"><Icon name="globe" className="w-7 h-7" /></div>
           <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Works Offline</h3>
           <p className="text-ink-600 text-sm font-medium leading-relaxed">
             Once it has been opened, Paeds Pouch <strong>works without internet</strong>, so your child's records are there when reception is poor. You can add it to your home screen like an app.
@@ -45,11 +46,11 @@ export const EthicsSafety: React.FC = () => {
         </section>
 
         <section className="bg-white p-10 rounded-[3rem] border border-ink-100 shadow-xl space-y-4">
-          <div className="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner">🔒</div>
+          <div className="w-12 h-12 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center text-2xl shadow-inner"><Icon name="lock" className="w-7 h-7" /></div>
           <h3 className="text-xl font-black text-ink-800 uppercase tracking-tight">Privacy & Data Sovereignty</h3>
           {AI_ENABLED ? (
             <p className="text-ink-600 text-sm font-medium leading-relaxed">
-              <strong>Records are stored on your device.</strong> When you use an AI feature (marked ✨), the information needed for that request, such as symptom descriptions, photos or medical history, is sent to Google's Gemini service, or for premium features a de-identified summary is sent to Anthropic's Claude, to generate the response. Nothing is sent unless you use an AI feature and agree first.
+              <strong>Records are stored on your device.</strong> When you use an AI feature (marked with <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" />), the information needed for that request, such as symptom descriptions, photos or medical history, is sent to Google's Gemini service, or for premium features a de-identified summary is sent to Anthropic's Claude, to generate the response. Nothing is sent unless you use an AI feature and agree first.
             </p>
           ) : (
             <p className="text-ink-600 text-sm font-medium leading-relaxed">

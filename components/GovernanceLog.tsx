@@ -3,6 +3,7 @@ import React from 'react';
 import { useGovernance } from '../context/GovernanceContext';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
+import { Icon } from './Icon';
 
 export const GovernanceLog: React.FC = () => {
   const { log, clearLog } = useGovernance();
@@ -26,7 +27,7 @@ export const GovernanceLog: React.FC = () => {
         </div>
         <div className="flex flex-col items-end gap-2">
            <span className="text-xs font-black text-emerald-700 uppercase tracking-[0.2em] bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-100">
-             🛡️ Active Integrity Check: {new Date().toLocaleDateString('en-AU')}
+             <Icon name="shield" className="w-4 h-4 inline-block align-[-0.125em]" /> Active Integrity Check: {new Date().toLocaleDateString('en-AU')}
            </span>
            <button 
              onClick={async () => { if (await confirm({ title: 'Clear the activity log?', message: 'This removes every entry in the log on this device.', confirmLabel: 'Clear Log', danger: true })) clearLog(); }}
@@ -49,7 +50,7 @@ export const GovernanceLog: React.FC = () => {
                 onClick={() => copyEntry(entry)}
                 className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity bg-white border border-ink-100 p-2 rounded-xl text-xs font-black uppercase tracking-widest text-ink-600 hover:text-terracotta-600 hover:border-terracotta-100 shadow-xs"
               >
-                Copy Rationale 📋
+                Copy Rationale <Icon name="copy" className="w-4 h-4 inline-block align-[-0.125em]" />
               </button>
 
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-ink-100 pb-4">
@@ -59,7 +60,7 @@ export const GovernanceLog: React.FC = () => {
                     entry.eventType === 'dose_calculation' ? 'bg-emerald-50 text-emerald-700' :
                     'bg-terracotta-50 text-terracotta-600'
                   }`}>
-                    {entry.eventType === 'symptom_evaluation' ? '🌡️' : entry.eventType === 'dose_calculation' ? '💊' : '📄'}
+                    <Icon name={entry.eventType === 'symptom_evaluation' ? 'thermometer' : entry.eventType === 'dose_calculation' ? 'pill' : 'file'} className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="font-black text-ink-800 uppercase text-xs tracking-widest">
@@ -87,7 +88,7 @@ export const GovernanceLog: React.FC = () => {
               {entry.redFlags && entry.redFlags.length > 0 && (
                 <div className="flex flex-wrap gap-2 pt-2">
                   {entry.redFlags.map(rf => (
-                    <span key={rf} className="px-3 py-1 bg-terracotta-600 text-white rounded-lg text-xs font-black uppercase tracking-widest shadow-xs">🚩 ALERT: {rf}</span>
+                    <span key={rf} className="px-3 py-1 bg-terracotta-600 text-white rounded-lg text-xs font-black uppercase tracking-widest shadow-xs"><Icon name="flag" className="w-4 h-4 inline-block align-[-0.125em]" /> ALERT: {rf}</span>
                   ))}
                 </div>
               )}

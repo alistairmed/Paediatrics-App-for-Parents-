@@ -13,6 +13,7 @@ import { AI_ENABLED, PREMIUM_ENABLED } from '../config/features';
 import { PremiumComingSoon } from './PremiumNotice';
 import { AiOffNotice } from './AiOffNotice';
 import { readImageAsCompressedDataUrl } from '../utils/image';
+import { Icon } from './Icon';
 
 const GenogramIcon: React.FC<{ member: GenogramMember }> = ({ member }) => {
   const isMale = member.sex === 'Male';
@@ -441,7 +442,7 @@ export const MedicalProfile: React.FC = () => {
         )}
         {currentSection === 'overview' && PREMIUM_ENABLED && (
           <button onClick={handleGenerateHandover} disabled={loading} className="bg-terracotta-600 text-white px-8 py-5 rounded-4xl font-black text-xs uppercase tracking-widest shadow-2xl hover:bg-terracotta-700 transition-all active:scale-95">
-            {loading ? 'Preparing…' : 'Generate ISBAR ✨'}
+            {loading ? 'Preparing…' : <>Generate ISBAR <Icon name="sparkle" className="w-4 h-4 inline-block align-[-0.125em]" /></>}
           </button>
         )}
       </header>
@@ -469,7 +470,7 @@ export const MedicalProfile: React.FC = () => {
              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="md:col-span-2 space-y-8">
                    <div className="bg-terracotta-50/50 p-10 rounded-[3rem] border border-terracotta-100 flex items-center gap-8">
-                      <div className="w-24 h-24 bg-white rounded-[2.5rem] flex items-center justify-center text-5xl shadow-xl border-2 border-terracotta-100 shrink-0">🏥</div>
+                      <div className="w-24 h-24 bg-white rounded-[2.5rem] flex items-center justify-center text-5xl shadow-xl border-2 border-terracotta-100 shrink-0"><Icon name="help" className="w-12 h-12" /></div>
                       <div className="space-y-2">
                          <h3 className="text-3xl font-black text-ink-900 leading-tight">Overview</h3>
                          <p className="text-ink-600 font-bold text-base leading-relaxed">
@@ -480,14 +481,14 @@ export const MedicalProfile: React.FC = () => {
                    
                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="bg-white p-8 rounded-3xl border border-ink-200 shadow-xs flex items-center gap-4">
-                         <span className="text-4xl">💊</span>
+                         <span className="text-4xl"><Icon name="pill" className="w-10 h-10" /></span>
                          <div>
                             <p className="text-xs font-black uppercase text-ink-500 tracking-widest">Meds Charted</p>
                             <p className="text-2xl font-black text-ink-900">{history.currentMedications.length}</p>
                          </div>
                       </div>
                       <div className="bg-white p-8 rounded-3xl border border-ink-200 shadow-xs flex items-center gap-4">
-                         <span className="text-4xl">🫂</span>
+                         <span className="text-4xl"><Icon name="family" className="w-10 h-10" /></span>
                          <div>
                             <p className="text-xs font-black uppercase text-ink-500 tracking-widest">MDT Care Team</p>
                             <p className="text-2xl font-black text-ink-900">{history.specialists.length}</p>
@@ -516,7 +517,7 @@ export const MedicalProfile: React.FC = () => {
              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="bg-sky-50/30 p-10 rounded-[3.5rem] border border-sky-100 space-y-8 shadow-xs">
                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-sky-100">🥚</div>
+                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-sky-100"><Icon name="heart" className="w-8 h-8" /></div>
                       <h3 className="text-xl font-black text-sky-900 tracking-tight uppercase">Prenatal</h3>
                    </div>
                    <div className="space-y-6">
@@ -537,7 +538,7 @@ export const MedicalProfile: React.FC = () => {
 
                 <div className="bg-terracotta-50/30 p-10 rounded-[3.5rem] border border-terracotta-100 space-y-8 shadow-xs">
                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-terracotta-100">👣</div>
+                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-terracotta-100"><Icon name="footprints" className="w-8 h-8" /></div>
                       <h3 className="text-xl font-black text-terracotta-900 tracking-tight uppercase">Birth</h3>
                    </div>
                    <div className="space-y-5">
@@ -557,7 +558,7 @@ export const MedicalProfile: React.FC = () => {
 
                 <div className="bg-emerald-50/30 p-10 rounded-[3.5rem] border border-emerald-100 space-y-8 shadow-xs">
                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-emerald-100">🍼</div>
+                      <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-emerald-100"><Icon name="bottle" className="w-8 h-8" /></div>
                       <h3 className="text-xl font-black text-emerald-900 tracking-tight uppercase">Neonatal</h3>
                    </div>
                    <div className="space-y-6">
@@ -606,7 +607,7 @@ export const MedicalProfile: React.FC = () => {
 
             <section className="bg-ink-50 p-10 rounded-[4rem] border border-ink-200 space-y-10 shadow-inner">
                <div className="flex items-center gap-4 ml-4">
-                  <div className="w-10 h-10 bg-terracotta-500 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-terracotta-200">🧬</div>
+                  <div className="w-10 h-10 bg-terracotta-500 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-terracotta-200"><Icon name="family" className="w-6 h-6" /></div>
                   <h4 className="text-xs font-black text-ink-500 uppercase tracking-[0.4em]">Register Relative</h4>
                </div>
                
@@ -669,7 +670,7 @@ export const MedicalProfile: React.FC = () => {
           <div className="space-y-16 animate-in slide-in-from-bottom-4">
             <section className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="space-y-4">
-                <h3 className="text-xs font-black text-terracotta-600 uppercase tracking-[0.3em] flex items-center gap-2 px-2"><span>📜</span> Past Medical History (PMHx)</h3>
+                <h3 className="text-xs font-black text-terracotta-600 uppercase tracking-[0.3em] flex items-center gap-2 px-2"><span><Icon name="file" className="w-5 h-5" /></span> Past Medical History (PMHx)</h3>
                 <textarea 
                   value={history.pastMedicalHistory} 
                   onChange={e => updateHistory({ pastMedicalHistory: e.target.value })} 
@@ -678,7 +679,7 @@ export const MedicalProfile: React.FC = () => {
                 />
               </div>
               <div className="space-y-4">
-                <h3 className="text-xs font-black text-terracotta-700 uppercase tracking-[0.3em] flex items-center gap-2 px-2"><span>✂️</span> Surgical History (PSHx)</h3>
+                <h3 className="text-xs font-black text-terracotta-700 uppercase tracking-[0.3em] flex items-center gap-2 px-2"><span><Icon name="scissors" className="w-5 h-5" /></span> Surgical History (PSHx)</h3>
                 <textarea 
                   value={history.surgicalHistory} 
                   onChange={e => updateHistory({ surgicalHistory: e.target.value })} 
@@ -809,7 +810,7 @@ export const MedicalProfile: React.FC = () => {
                     <button aria-label={`Remove ${inv.name || 'result'}`} onClick={() => updateHistory({ investigations: history.investigations?.filter(x => x.id !== inv.id) })} className="absolute top-10 right-10 text-ink-500 hover:text-terracotta-700 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity p-2">✕</button>
                     <div className="space-y-6">
                       <div className="flex justify-between items-start">
-                        <span className="text-4xl">🧪</span>
+                        <span className="text-4xl"><Icon name="flask" className="w-10 h-10" /></span>
                         <span className="text-xs font-black text-ink-600 uppercase tracking-widest">{inv.date}</span>
                       </div>
                       <p className="text-2xl font-black text-sky-900 leading-none">{inv.name}</p>
@@ -875,7 +876,7 @@ export const MedicalProfile: React.FC = () => {
                 {filteredReports.map(rep => (
                   <div key={rep.id} className="bg-ink-50 p-10 rounded-[3.5rem] border border-ink-100 flex flex-col md:flex-row gap-10 hover:shadow-md transition-all">
                     <div className="w-full md:w-32 h-44 bg-white rounded-4xl border border-ink-200 flex flex-col items-center justify-center p-4 shadow-inner shrink-0 group relative overflow-hidden">
-                       <span className="text-5xl mb-2">✉️</span>
+                       <span className="text-5xl mb-2"><Icon name="mail" className="w-12 h-12" /></span>
                        <p className="text-xs font-black text-ink-600 uppercase tracking-widest">{rep.date}</p>
                        {rep.photoUrl && <img src={rep.photoUrl} className="absolute inset-0 w-full h-full object-cover sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity" alt="Doc" />}
                     </div>
@@ -908,7 +909,7 @@ export const MedicalProfile: React.FC = () => {
                     <button aria-label={`Remove ${d.type || 'device'}`} onClick={() => updateHistory({ devices: history.devices.filter(x => x.id !== d.id) })} className="absolute top-10 right-10 text-ink-500 hover:text-terracotta-700 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity p-2">✕</button>
                     <div className="space-y-6">
                       <div className="flex justify-between items-start">
-                        <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-4xl shadow-xs border border-amber-100">⚙️</div>
+                        <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-4xl shadow-xs border border-amber-100"><Icon name="settings" className="w-10 h-10" /></div>
                         <span className="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-black uppercase tracking-widest">Active</span>
                       </div>
                       <div>
